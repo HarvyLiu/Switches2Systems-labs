@@ -1,0 +1,4 @@
+bits to bytes
+open, read, close
+a long line shows how fgets cuts a line in pieces
+last line has no newline

@@ -1,0 +1,2 @@
+inode 2: nlink is 2, but 1 directory entry names it
+damaged/nlink_high.img: 1 problem, 0 orphans

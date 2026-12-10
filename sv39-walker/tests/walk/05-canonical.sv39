@@ -1,0 +1,21 @@
+# 05-canonical: canonical addresses: bits 63:39 must all equal bit 38, checked before any PTE is read
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002800 0000000020000c01   # VPN[2] = 256: the first entry of the upper half
+dword 00000080003000 0000000020001001   # a pointer to 0x80004000
+dword 00000080004000 000000002000c0c7   # VA 0xffffffc000000000: the lowest canonical address with bit 38 set
+dword 00000080002ff8 0000000020001401   # VPN[2] = 511: the last root entry
+dword 00000080005ff8 0000000020001801   # a pointer to 0x80006000
+dword 00000080006ff8 000000002000c4c7   # VA 0xfffffffffffff000: the last page of all
+dword 000000800027f8 00000000300000c7   # VPN[2] = 255: a gigapage at PA 0xc0000000, the top GiB of the lower half
+access R ffffffc000000000               # bit 38 is 1 and bits 63:39 are all 1: canonical, VPN[2] = 256
+access W fffffffffffff008               # canonical: VPN[2] = VPN[1] = VPN[0] = 511
+access R 0000004000000000               # bit 38 is 1 but bits 63:39 are 0: xv6 calls this MAXVA
+access R 0000007fffffffff               # the top of the 39 bits, with bits 63:39 clear
+access R ffffff8000000000               # bits 63:39 are all 1 but bit 38 is 0
+access X 8000000000000000               # only bit 63 set
+access W 0000008000000000               # only bit 39 set: VPN[2] alone would be 0
+access R 0000003fffffffff               # bit 38 is 0 and bits 63:39 are 0: canonical, the last byte of the lower half

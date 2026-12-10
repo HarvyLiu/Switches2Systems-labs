@@ -1,0 +1,238 @@
+# The expected results of the tests, made by scripts/compiler-tests.mjs: do not edit.
+# valid/ and extra/: the exit status of riscv64-unknown-elf-gcc -O0's build of the
+# same program on the Part 17 reference emulator (its console output, if any, is
+# in NAME.out next to the program).
+# invalid/ and unsupported/: "line N" when gcc -std=c17 -pedantic-errors and the
+# course's compiler both put the first error on line N, else "line -".
+# Native UBSan pass (gcc -O0 -fsanitize=undefined -fno-sanitize-recover=undefined):
+# 157 of 157 programs ran with no report and gave the same status and output.
+return/valid/comment_at_end              5
+return/valid/comment_lines               3
+return/valid/comments                    13
+return/valid/int_max                     255
+return/valid/large_number                160
+return/valid/leading_zeros               7
+return/valid/multi_digit                 100
+return/valid/newlines                    9
+return/valid/no_newlines                 7
+return/valid/return_0                    0
+return/valid/return_2                    2
+return/valid/return_255                  255
+return/valid/tabs                        11
+return/invalid/at_sign                   line 1
+return/invalid/bad_number                line 1
+return/invalid/error_on_line_3           line 3
+return/invalid/extra_junk                line 1
+return/invalid/huge_number               line 1
+return/invalid/keyword_prefix            line 1
+return/invalid/lines_after_comments      line 4
+return/invalid/long_name                 line 1
+return/invalid/missing_type              line 1
+return/invalid/misspelled_return         line 1
+return/invalid/no_semicolon              line 1
+return/invalid/no_value                  line 1
+return/invalid/unclosed_brace            line -
+return/invalid/unclosed_comment          line 4
+return/invalid/unclosed_paren            line 1
+return/unsupported/too_large             line -
+unary/valid/complement                   243
+unary/valid/complement_neg               0
+unary/valid/complement_zero              255
+unary/valid/double_not                   1
+unary/valid/neg                          251
+unary/valid/neg_complement               1
+unary/valid/neg_neg                      2
+unary/valid/neg_zero                     0
+unary/valid/nested                       5
+unary/valid/not_five                     0
+unary/valid/not_neg                      0
+unary/valid/not_zero                     1
+unary/valid/parens                       4
+unary/valid/three_kinds                  2
+unary/invalid/complement_nothing         line 2
+unary/invalid/decrement                  line 2
+unary/invalid/extra_paren                line 2
+unary/invalid/missing_operand            line 2
+unary/invalid/nested_missing             line 2
+unary/invalid/operator_after             line 2
+unary/invalid/unclosed                   line 2
+binary/valid/add                         3
+binary/valid/add_rel_prec                1
+binary/valid/cmp_chain                   0
+binary/valid/complement_add              7
+binary/valid/deep                        36
+binary/valid/deep13                      91
+binary/valid/deep_left                   36
+binary/valid/div                         21
+binary/valid/div_assoc                   8
+binary/valid/div_neg                     253
+binary/valid/eq                          1
+binary/valid/eq_chain                    1
+binary/valid/eq_lt_prec                  0
+binary/valid/ge                          0
+binary/valid/ge_true                     1
+binary/valid/gt                          0
+binary/valid/gt_true                     1
+binary/valid/int_min                     128
+binary/valid/le                          1
+binary/valid/le_true_less                1
+binary/valid/lt                          1
+binary/valid/lt_equal                    0
+binary/valid/many_temps                  18
+binary/valid/mixed                       23
+binary/valid/mul                         42
+binary/valid/ne                          0
+binary/valid/ne_true                     1
+binary/valid/not_rel                     5
+binary/valid/parens                      20
+binary/valid/precedence                  14
+binary/valid/rel_eq_prec                 1
+binary/valid/rel_neg                     1
+binary/valid/rem                         2
+binary/valid/rem_neg                     255
+binary/valid/sub                         6
+binary/valid/sub_add_assoc               18
+binary/valid/sub_assoc                   5
+binary/valid/sub_no_spaces               5
+binary/valid/unary_binary                6
+binary/invalid/double_op                 line 2
+binary/invalid/eq_alone                  line 2
+binary/invalid/increment                 line 2
+binary/invalid/lt_gt                     line 2
+binary/invalid/missing_lhs               line 2
+binary/invalid/missing_rhs               line 2
+binary/invalid/two_numbers               line 2
+binary/invalid/unclosed                  line 2
+locals/valid/assign_later                3
+locals/valid/assign_value                56
+locals/valid/chained_assign              8
+locals/valid/empty_main                  0
+locals/valid/expression_statement        2
+locals/valid/five_locals                 55
+locals/valid/no_return                   0
+locals/valid/one_local                   2
+locals/valid/right_group                 28
+locals/valid/six_locals                  111
+locals/valid/temps_and_locals            18
+locals/valid/three_locals                33
+locals/valid/two_locals                  12
+locals/valid/update                      49
+locals/valid/use_in_init                 7
+locals/invalid/assign_to_number          line 2
+locals/invalid/assign_to_sum             line 3
+locals/invalid/decl_no_init              line 2
+locals/invalid/decl_no_semicolon         line 3
+locals/invalid/keyword_as_name           line 2
+locals/invalid/mixed_precedence          line 4
+locals/invalid/redeclared                line 3
+locals/invalid/undeclared                line 2
+locals/invalid/undeclared_in_init        line 2
+locals/invalid/use_before_decl           line 2
+if/valid/and                             1
+if/valid/and_false                       0
+if/valid/and_or_parens                   0
+if/valid/and_or_prec                     1
+if/valid/and_runs                        5
+if/valid/and_skips                       0
+if/valid/assign_logical                  1
+if/valid/block_in_if                     12
+if/valid/block_slots_below               60
+if/valid/dangling_else                   2
+if/valid/else                            2
+if/valid/else_if                         2
+if/valid/empty_then                      4
+if/valid/hidden_then_visible             9
+if/valid/if_false                        3
+if/valid/if_true                         7
+if/valid/inner_uses_outer                6
+if/valid/many_ifs                        15
+if/valid/nested_blocks                   6
+if/valid/or                              1
+if/valid/or_false                        0
+if/valid/or_runs                         5
+if/valid/or_skips                        0
+if/valid/own_initializer                 3
+if/valid/shadow                          1
+if/valid/short_circuit_assign            1
+if/valid/short_div                       0
+if/valid/sibling_blocks                  21
+if/invalid/decl_as_body                  line 2
+if/invalid/else_alone                    line 2
+if/invalid/empty_cond                    line 2
+if/invalid/missing_and_rhs               line 2
+if/invalid/no_parens                     line 2
+if/invalid/out_of_scope                  line 5
+if/invalid/redeclared_in_block           line 4
+if/invalid/unclosed_block                line -
+if/unsupported/bitwise_and               line -
+if/extra/ternary                         30
+loops/valid/break_after_inner            9
+loops/valid/break_for                    8
+loops/valid/break_then_work              84
+loops/valid/break_while                  6
+loops/valid/collatz                      111
+loops/valid/continue_for                 20
+loops/valid/continue_while               5
+loops/valid/for_body_shadow              30
+loops/valid/for_expr_init                105
+loops/valid/for_forever                  21
+loops/valid/for_scope                    103
+loops/valid/for_sum                      210
+loops/valid/nested_break                 12
+loops/valid/nested_continue              16
+loops/valid/primes                       25
+loops/valid/while_never                  3
+loops/valid/while_sum                    55
+loops/invalid/break_in_if_only           line 2
+loops/invalid/break_outside              line 2
+loops/invalid/continue_outside           line 2
+loops/invalid/for_missing_semi           line 2
+loops/invalid/for_var_after              line 3
+loops/invalid/while_empty                line 2
+loops/invalid/while_no_body              line 3
+loops/extra/continue_do                  36
+loops/extra/do_once                      1
+loops/extra/do_sum                       55
+functions/valid/args_are_calls           15
+functions/valid/args_are_expressions     17
+functions/valid/call_in_expression       35
+functions/valid/callee_locals            127
+functions/valid/eight_args               81
+functions/valid/fact_lib                 127
+functions/valid/factorial                120
+functions/valid/fibonacci                144
+functions/valid/frame_three_slots        33
+functions/valid/hello                    0
+functions/valid/labels_two_functions     11
+functions/valid/library_add              79
+functions/valid/library_calls_back       44
+functions/valid/loops_in_functions       104
+functions/valid/mutual                   11
+functions/valid/no_args                  10
+functions/valid/one_arg                  42
+functions/valid/param_shadowed_in_block  12
+functions/valid/params_are_locals        71
+functions/valid/params_preserved         7
+functions/valid/print_digits             0
+functions/valid/redeclare_after          5
+functions/valid/sp_aligned               45
+functions/valid/sp_aligned_args          33
+functions/valid/sub_args                 42
+functions/valid/temps_across_call        46
+functions/valid/var_hides_function       46
+functions/invalid/call_hidden_function   line 7
+functions/invalid/call_variable          line 3
+functions/invalid/conflicting_decl       line 3
+functions/invalid/conflicting_protos     line 2
+functions/invalid/defined_twice          line 5
+functions/invalid/duplicate_params       line 1
+functions/invalid/function_as_variable   line 6
+functions/invalid/nested_definition      line 2
+functions/invalid/prototype_arg_count    line 4
+functions/invalid/redefine_param         line 2
+functions/invalid/trailing_comma         line 6
+functions/invalid/undeclared_function    line 2
+functions/invalid/undeclared_name_line   line 4
+functions/invalid/wrong_arg_count        line 6
+functions/unsupported/empty_parens       line -
+functions/unsupported/nine_params        line -

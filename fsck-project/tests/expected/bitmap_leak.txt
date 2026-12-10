@@ -1,0 +1,2 @@
+block 1999: marked used in the bitmap, but nothing uses it
+damaged/bitmap_leak.img: 1 problem, 0 orphans

@@ -1,0 +1,2 @@
+inode 2: size 5120 needs file block 3, but its address is 0
+damaged/size_hole.img: 1 problem, 0 orphans

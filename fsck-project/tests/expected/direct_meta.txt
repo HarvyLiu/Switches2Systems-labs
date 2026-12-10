@@ -1,0 +1,3 @@
+inode 4: direct block 1 is block 46, outside the data blocks 47-1999
+block 89: marked used in the bitmap, but nothing uses it
+damaged/direct_meta.img: 2 problems, 0 orphans

@@ -1,0 +1,22 @@
+# 05-invalid: PTEs the walk cannot use: V = 0, W without R, reserved bits in a pointer, no leaf, a misaligned megapage
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002000 00000000   # VA 0x00000000: an empty root entry, V = 0
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080002008 20001011   # VA 0x00800000: a pointer with U = 1 (D, A and U are reserved in a pointer)
+word 08000200c 200014d7   # VA 0x00c00000: a megapage with PPN[0] = 5, not 0
+word 080003000 200014de   # VA 0x00400000: every flag but V: still invalid
+word 080003004 200018d5   # VA 0x00401000: W = 1 but R = 0, a reserved encoding
+word 080003008 20001c01   # VA 0x00402000: a pointer at level 0, where only leaves may be
+word 08000300c 200020d7   # VA 0x00403000: a good leaf
+access R 00000100   # step 3: the root PTE has V = 0
+access X 00400000   # step 3 at level 0: V = 0, whatever the other bits say
+access W 00401000   # step 3: W without R
+access R 00402000   # step 4: a pointer, and there is no level below 0
+access R 00403000   # the good leaf
+access R 00800000   # step 3: U set in a pointer
+access R 00c00000   # step 5: a misaligned megapage
+access W 00c00004   # the same for a store: cause 15

@@ -1,0 +1,29 @@
+[package]
+name = "course-pin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Checkpoints 1 and 2: the course's own typestate pin. On the chip it writes
+# the GPIO registers; on this computer (make test) it writes them down
+# instead (src/regs.rs), so tests/typestate.rs and tests/traits.rs can check
+# what each method did.
+[dependencies]
+embedded-hal = "=1.0.0"
+
+# esp-hal only on the chip: Pin::new takes one of its pin singletons.
+[target.'cfg(target_arch = "riscv32")'.dependencies]
+esp-hal = { version = "=1.2.3", features = ["esp32c3", "unstable"] }
+
+[lib]
+test = false
+doctest = false
+
+# The two test files print their own PASS and FAIL lines (each has its own main).
+[[test]]
+name = "typestate"
+harness = false
+
+[[test]]
+name = "traits"
+harness = false

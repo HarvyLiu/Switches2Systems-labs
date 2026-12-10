@@ -1,0 +1,67 @@
+[
+  {
+    "name": "hello",
+    "language": "rust",
+    "title": "Hello from no_std Rust",
+    "source": "scripts/images/rust/src/bin/hello.rs",
+    "textBytes": 232,
+    "dataBytes": 0,
+    "steps": 54,
+    "status": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": false
+  },
+  {
+    "name": "panic-exit",
+    "language": "rust",
+    "title": "A panic with the course's handler: exit code 101",
+    "source": "scripts/images/rust/src/bin/panic-exit.rs",
+    "textBytes": 2648,
+    "dataBytes": 296,
+    "steps": 113,
+    "status": "exited",
+    "exitCode": 101,
+    "message": "The program stored 101 to EXIT (0xffff000c), so it exited with code 101.",
+    "screen": false
+  },
+  {
+    "name": "panic-loop",
+    "language": "rust",
+    "title": "A panic whose handler only loops",
+    "source": "scripts/images/rust/src/bin/panic-loop.rs",
+    "textBytes": 2588,
+    "dataBytes": 296,
+    "steps": 2000000,
+    "status": "limit",
+    "exitCode": null,
+    "message": null,
+    "screen": false
+  },
+  {
+    "name": "sort-c",
+    "language": "c",
+    "title": "The Part 8 sort in freestanding C",
+    "source": "scripts/images/rust/c/sort-c.c",
+    "textBytes": 288,
+    "dataBytes": 64,
+    "steps": 67571,
+    "status": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": true
+  },
+  {
+    "name": "sort-rust",
+    "language": "rust",
+    "title": "The Part 8 sort in no_std Rust",
+    "source": "scripts/images/rust/src/bin/sort-rust.rs",
+    "textBytes": 1656,
+    "dataBytes": 64,
+    "steps": 34625,
+    "status": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": true
+  }
+]

@@ -1,0 +1,8 @@
+# 16-root-outside: satp names a root table outside the memory: the first PTE read fails (step 2)
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 800000000007ffff
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+access R 0000000000001000               # the root table at 0x7ffff000 is just below RAM
+access R 0000004000000000               # a noncanonical VA faults before any read: a page fault

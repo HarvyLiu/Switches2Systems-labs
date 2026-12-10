@@ -1,0 +1,14 @@
+[package]
+name = "unsafe-ffi"
+version = "0.1.0"
+edition = "2024"
+# build.rs compiles c/vec.c into a static library before the crate is built.
+build = "build.rs"
+
+[lib]
+# The checks are in tests/checkpoints.rs. No tests inside the library and no
+# documentation tests, so cargo test prints one summary, not three.
+test = false
+doctest = false
+
+[dependencies]

@@ -1,0 +1,10 @@
+R 0000000040000000 fault 13 step3 invalid
+R 0000000000800000 fault 13 step3 invalid
+R 0000000000000000 fault 13 step3 invalid
+W 0000000000001000 fault 15 step3 invalid
+X 0000000000001000 fault 12 step3 invalid
+R 0000000000002000 fault 13 step3 reserved
+R 0000000000003000 fault 13 step4 noleaf
+R 0000000000200000 fault 13 step3 reserved-bits
+W 0000000000400000 fault 15 step3 reserved-bits
+X 0000000000600000 fault 12 step3 reserved-bits

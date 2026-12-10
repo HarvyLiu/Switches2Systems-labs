@@ -1,0 +1,7 @@
+inode 2: type is 7 (want 0, 1, 2 or 3)
+inode 3: direct block 1 is block 2000, outside the data blocks 47-1999
+inode 15: indirect entry 2 is block 99999, outside the data blocks 47-1999
+blocks 48-50: marked used in the bitmap, but nothing uses them
+block 52: marked used in the bitmap, but nothing uses it
+block 516: marked used in the bitmap, but nothing uses it
+damaged/three_inodes.img: 6 problems, 0 orphans

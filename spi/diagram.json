@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "author": "Switches -> Systems",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-c3-devkitm-1",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "firmwareOffset": "0"
+      }
+    },
+    {
+      "id": "sd",
+      "type": "wokwi-microsd-card",
+      "top": -150,
+      "left": 400,
+      "attrs": {}
+    },
+    {
+      "id": "logic1",
+      "type": "wokwi-logic-analyzer",
+      "top": 220,
+      "left": -220,
+      "attrs": {
+        "channelNames": "SCK,MOSI,MISO,CS"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      ""
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      ""
+    ],
+    [
+      "sd:SCK",
+      "esp:6",
+      "green",
+      []
+    ],
+    [
+      "sd:DI",
+      "esp:7",
+      "cyan",
+      []
+    ],
+    [
+      "sd:DO",
+      "esp:2",
+      "yellow",
+      []
+    ],
+    [
+      "sd:CS",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "sd:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "sd:GND",
+      "esp:GND.6",
+      "black",
+      []
+    ],
+    [
+      "logic1:D0",
+      "esp:6",
+      "green",
+      []
+    ],
+    [
+      "logic1:D1",
+      "esp:7",
+      "cyan",
+      []
+    ],
+    [
+      "logic1:D2",
+      "esp:2",
+      "yellow",
+      []
+    ],
+    [
+      "logic1:D3",
+      "esp:10",
+      "orange",
+      []
+    ],
+    [
+      "logic1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

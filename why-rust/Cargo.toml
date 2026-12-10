@@ -1,0 +1,17 @@
+[package]
+name = "why-rust"
+version = "0.1.0"
+edition = "2024"
+
+# The C bugs of Parts 14 and 23, written in Rust, are the programs in
+# twins/src/bin/ (a package of their own). In twins/, build one with
+#   cargo build --bin uaf
+# and run it with  cargo run -q --bin uaf
+# Most of them do not compile until you fix them; make test checks the
+# fixes (see tests/twins.rs).
+
+[lib]
+# No documentation tests: cargo test would print an empty "Doc-tests" block.
+doctest = false
+
+[dependencies]

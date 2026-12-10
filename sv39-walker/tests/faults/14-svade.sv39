@@ -1,0 +1,20 @@
+# 14-svade: A and D under Svade: A = 0, or D = 0 on a store, is a page fault and nothing is written (step 9)
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad svade
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer
+dword 00000080003000 0000000020001001   # a pointer
+dword 00000080004000 0000000020004007   # VA 0x0: A = 0, D = 0
+dword 00000080004008 0000000020004447   # VA 0x1000: A = 1, D = 0
+dword 00000080004010 00000000200048c7   # VA 0x2000: A = 1, D = 1
+dword 00000080004018 0000000020004c03   # VA 0x3000: read-only, A = 0
+dword 00000080004020 0000000020005017   # VA 0x4000: a user page, A = 0
+access R 0000000000000000               # A = 0
+access R 0000000000000000               # still A = 0: nothing was written
+access R 0000000000001000               # A = 1 is enough for a load
+access W 0000000000001000               # a store needs D = 1
+access W 0000000000002000               # both set
+access W 0000000000003000               # W = 0 and A = 0: step 8 comes before step 9
+access R 0000000000004000               # U = 1 in S-mode and A = 0: step 6 comes before step 9

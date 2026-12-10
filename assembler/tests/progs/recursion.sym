@@ -1,0 +1,6 @@
+00010000 _start
+0001001c fact
+0001002c fact_rec
+00010054 fib
+00010098 fib_done
+0001009c end

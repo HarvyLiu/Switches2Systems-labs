@@ -1,0 +1,36 @@
+00010000: b0002573  csrrs x10, mcycle, x0
+00010004: b02025f3  csrrs x11, minstret, x0
+00010008: b8002673  csrrs x12, mcycleh, x0
+0001000c: 00000297  auipc x5, 0x0
+00010010: 06c28293  addi x5, x5, 108
+00010014: 30529073  csrrw x0, mtvec, x5
+00010018: 00000073  ecall
+0001001c: 00040c93  addi x25, x8, 0
+00010020: 00048d13  addi x26, x9, 0
+00010024: b00026f3  csrrs x13, mcycle, x0
+00010028: b0202773  csrrs x14, minstret, x0
+0001002c: 3e800393  addi x7, x0, 1000
+00010030: b0039073  csrrw x0, mcycle, x7
+00010034: b00027f3  csrrs x15, mcycle, x0
+00010038: b0002873  csrrs x16, mcycle, x0
+0001003c: 00500393  addi x7, x0, 5
+00010040: b8039073  csrrw x0, mcycleh, x7
+00010044: b80028f3  csrrs x17, mcycleh, x0
+00010048: b0002973  csrrs x18, mcycle, x0
+0001004c: b0201073  csrrw x0, minstret, x0
+00010050: b02029f3  csrrs x19, minstret, x0
+00010054: 00000000  unknown
+00010058: b0202a73  csrrs x20, minstret, x0
+0001005c: ffe00393  addi x7, x0, -2
+00010060: b0039073  csrrw x0, mcycle, x7
+00010064: b0002af3  csrrs x21, mcycle, x0
+00010068: b0002b73  csrrs x22, mcycle, x0
+0001006c: b8002bf3  csrrs x23, mcycleh, x0
+00010070: b0002c73  csrrs x24, mcycle, x0
+00010074: 01c0006f  jal x0, 0x10090
+00010078: b0002473  csrrs x8, mcycle, x0
+0001007c: b02024f3  csrrs x9, minstret, x0
+00010080: 34102373  csrrs x6, mepc, x0
+00010084: 00430313  addi x6, x6, 4
+00010088: 34131073  csrrw x0, mepc, x6
+0001008c: 30200073  mret

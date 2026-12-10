@@ -1,0 +1,3 @@
+inode 2: type is 7 (want 0, 1, 2 or 3)
+blocks 48-50: marked used in the bitmap, but nothing uses them
+damaged/bad_type.img: 2 problems, 0 orphans

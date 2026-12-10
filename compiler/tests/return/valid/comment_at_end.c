@@ -1,0 +1,1 @@
+int main(void) { return 5; } // a comment, and no newline after it

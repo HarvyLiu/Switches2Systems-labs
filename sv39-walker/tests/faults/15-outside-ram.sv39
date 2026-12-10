@@ -1,0 +1,14 @@
+# 15-outside-ram: a PTE outside the memory cannot be read: an access fault (1, 5 or 7), not a page fault (step 2)
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer to 0x80003000
+dword 00000080003000 0000000024000001   # VA 0x0: a pointer to 0x90000000, outside the 64 KiB of RAM
+dword 00000080003008 0000000020001001   # a pointer to 0x80004000
+dword 00000080004000 00000000240000c7   # VA 0x200000: a leaf whose page is outside RAM: only the walk is checked here
+access R 0000000000000000               # the level-0 table is outside RAM: a load access fault, 5
+access W 0000000000000000               # a store access fault, 7
+access X 0000000000000000               # a fetch access fault, 1
+access R 0000000000200000               # the walk itself reads only RAM; the page it finds is not its business

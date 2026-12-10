@@ -1,0 +1,44 @@
+# GNU-CHECK.txt: written by node scripts/asm-lab.mjs --gnu (do not edit).
+# Each good program in progs/ assembled with GNU as and linked with ld,
+# relaxation on, with the course link.ld; both images compared byte for
+# byte with progs/NAME.{text,data}.bin, and nm -n's labels with progs/NAME.sym
+# (.L labels left out: GNU does not keep them; link.ld's own names left out).
+# sha256 is the first 12 hex digits of the source's hash: --check uses it to
+# tell when a program changed after this run.
+# image: s2s-toolchain:24.04 (--network none)
+# as: GNU assembler (2.42-1ubuntu1+6) 2.42
+# ld: GNU ld (2.42-1ubuntu1+6) 2.42
+# commands:
+#   riscv64-unknown-elf-as -march=rv32im -mabi=ilp32 NAME.s -o NAME.o
+#   riscv64-unknown-elf-ld -m elf32lriscv --relax -T labs/_solutions/bare-metal/link.ld -e 0x10000 NAME.o -o NAME.elf
+#   riscv64-unknown-elf-objcopy -O binary -j .text NAME.elf NAME.text.bin
+#   riscv64-unknown-elf-objcopy -O binary -j .rodata -j .data NAME.elf NAME.data.bin
+#   riscv64-unknown-elf-nm -n NAME.elf
+alu sha256=e570a41002bf text same (112), data same (0), labels same (0)
+branches sha256=a152d5247250 text same (220), data same (0), labels same (9)
+calls sha256=103ece347399 text same (160), data same (0), labels same (8)
+console sha256=5b42b985cd85 text same (104), data same (57), labels same (9)
+decode-formats sha256=4f81dbce78a2 text same (216), data same (0), labels same (8)
+decode-sum sha256=6b10a6d15d14 text same (24), data same (0), labels same (1)
+div sha256=388573c94014 text same (84), data same (0), labels same (0)
+exit sha256=19be642c5c3d text same (68), data same (9), labels same (6)
+fault-console-read sha256=9ce5b1ed74a0 text same (16), data same (0), labels same (0)
+fault-exit-byte sha256=246639d8f4b5 text same (16), data same (0), labels same (0)
+fault-fetch sha256=ba00e911c5f5 text same (12), data same (0), labels same (0)
+fault-illegal sha256=fd723f070e38 text same (12), data same (0), labels same (0)
+fault-misaligned sha256=a1a59bf69d0c text same (20), data same (0), labels same (0)
+fault-outside sha256=a99aa449794a text same (12), data same (0), labels same (0)
+fault-text-write sha256=83ecf5867cdb text same (8), data same (0), labels same (0)
+loadstore sha256=4922d4841158 text same (136), data same (28), labels same (4)
+loop sha256=9d3f429bcb18 text same (84), data same (0), labels same (4)
+mul sha256=349490fa8c10 text same (80), data same (0), labels same (0)
+recursion sha256=f0e9c7d9db68 text same (156), data same (0), labels same (6)
+screen sha256=97f09122d385 text same (128), data same (0), labels same (5)
+shifts sha256=02e19c417d10 text same (100), data same (0), labels same (0)
+sort sha256=e6d603d9b6c5 text same (424), data same (64), labels same (19)
+pseudo sha256=6607862e153e text same (152), data same (4), labels same (4)
+li2 sha256=17d09fbafde0 text same (40), data same (0), labels same (8)
+reach sha256=14c78ccbd9e6 text same (53264), data same (0), labels same (10)
+tricky sha256=91f85ab845ec text same (40), data same (20), labels same (7)
+tricky (CRLF form) sha256=91f85ab845ec text same (40), data same (20), labels same (7)
+# 27 of 27 runs: the same bytes and labels as the course assembler.

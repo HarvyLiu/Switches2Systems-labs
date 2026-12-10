@@ -1,0 +1,64 @@
+[package]
+name = "embedded-rust"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# src/lib.rs: checkpoints 1 and 2 (esp-hal and the esp32c3 PAC). It runs
+# only on the chip, so there is nothing for cargo test to run here.
+[lib]
+test = false
+doctest = false
+
+[[bin]]
+name = "blink"
+test = false
+
+[[bin]]
+name = "three-ways"
+test = false
+
+# Three programs that must NOT compile. make test builds each one with
+# cargo build --release --example <name> and checks its error code.
+[[example]]
+name = "set-input"
+path = "tests/fail/set-input.rs"
+test = false
+
+[[example]]
+name = "two-drivers"
+path = "tests/fail/two-drivers.rs"
+test = false
+
+[[example]]
+name = "input-as-output"
+path = "tests/fail/input-as-output.rs"
+test = false
+
+[dependencies]
+# "unstable" is named on purpose. esp-hal keeps the parts of its API that may
+# still change behind this feature; this lab uses only stable parts, but the
+# next lab needs unstable ones, so Part 31 writes one Cargo.toml for both.
+# The versions are pinned with = and Cargo.lock is committed.
+esp-hal = { version = "=1.2.3", features = ["esp32c3", "unstable"] }
+esp-bootloader-esp-idf = { version = "=0.6.0", features = ["esp32c3"] }
+esp-println = { version = "=0.18.0", features = ["esp32c3"] }
+esp-backtrace = { version = "=0.20.0", features = ["esp32c3", "panic-handler", "println"] }
+critical-section = "=1.2.0"
+embedded-hal = "=1.0.0"
+# the PAC version esp-hal 1.2.3 itself uses (one PAC in the build, not two)
+esp32c3 = { version = "=0.33.0", features = ["critical-section"] }
+# checkpoint 3: drivers written against embedded-hal only (drivers/)
+drivers = { path = "drivers" }
+
+[workspace]
+members = ["drivers"]
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+debug = true
+lto = "fat"
+codegen-units = 1

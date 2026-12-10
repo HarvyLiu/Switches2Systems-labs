@@ -1,0 +1,6 @@
+directory 1: entry "kill" names inode 8, which is free
+inode 2: nlink is 2, but 1 directory entry names it
+inode 17: file with nlink 1 is not reachable from the root
+orphan: inode 18, a file with nlink 0 and no name; xv6 frees it at the next boot
+blocks 221-256: marked used in the bitmap, but nothing uses them
+damaged/four_dirs.img: 4 problems, 1 orphan

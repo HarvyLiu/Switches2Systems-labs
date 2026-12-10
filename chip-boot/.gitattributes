@@ -1,0 +1,2 @@
+# tests/tiny.bin is an image esptool made: keep its bytes as they are.
+*.bin binary

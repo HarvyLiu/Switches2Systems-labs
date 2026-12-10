@@ -1,0 +1,7 @@
+10: NAME(li) NAME(a1) COMMA(,) NUM(4294967295)=4294967295
+14: NAME(good) COLON(:) NAME(li) NAME(a0) COMMA(,) NUM(-4294967295)=-4294967295
+17: NAME(nop)
+18: NAME(.word) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1 COMMA(,) NUM(1)=1
+20: NAME(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) COLON(:)
+26: NAME(ret)
+27: NAME(end) COLON(:)

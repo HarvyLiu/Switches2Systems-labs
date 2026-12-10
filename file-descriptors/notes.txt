@@ -1,0 +1,6 @@
+cat copies its input to its output.
+With no file names, it copies standard input.
+With file names, it copies each file in order.
+It is one of the oldest Unix programs.
+In this lab you build your own, called mycat.
+It uses no stdio for the copy.

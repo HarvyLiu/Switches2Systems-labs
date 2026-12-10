@@ -1,0 +1,2 @@
+nmeta 47 (boot, super, log blocks 31, inode blocks 13, bitmap blocks 1) blocks 1953 total 2000
+boot 0 | super 1 | log 2-32 | inodes 33-45 | bitmap 46-46 | data 47-1999

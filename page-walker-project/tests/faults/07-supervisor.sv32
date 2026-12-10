@@ -1,0 +1,16 @@
+# 07-supervisor: S-mode with SUM = 0 and MXR = 0: kernel pages yes, user pages no
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode S sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080003000 200014c7   # VA 0x00400000: a kernel page, U = 0
+word 080003004 200018d7   # VA 0x00401000: a user page
+word 08000300c 20002049   # VA 0x00403000: execute-only, U = 0
+access R 00400000   # S-mode loads from its own page
+access W 00400004   # and stores to it
+access R 00401000   # step 6: S-mode needs SUM = 1 to load from a user page
+access W 00401000   # or to store to one
+access R 00403000   # step 8: an execute-only page cannot be read while MXR = 0
+access X 00403000   # but it can be fetched from

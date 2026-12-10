@@ -1,0 +1,24 @@
+# Predict, then check with gdb: where does a GOT slot point?
+# Write one word after each = sign:
+#   plt    the slot still sends the call into the PLT (the resolver runs
+#          on this call)
+#   greet  the slot already holds greet's address in libgreet.so.1
+#   libc   the slot already holds the function's address in libc
+# make test-lazy runs gdb on your own build and compares.
+
+# main-lazy (linked with -Wl,-z,lazy): greet's slot, stopped at main,
+# before the first call.
+lazy-before =
+
+# main-lazy: greet's slot after the first call has returned.
+lazy-after =
+
+# main-lazy run with LD_BIND_NOW=1 in its environment: greet's slot at main.
+bindnow-before =
+
+# main-dyn (Ubuntu's default link): greet's slot at main.
+dyn-before =
+
+# main-dyn, stopped inside the first call of greet, before its printf:
+# libgreet.so.1's own slot for printf.
+lib-printf =

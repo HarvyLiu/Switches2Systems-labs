@@ -1,0 +1,2 @@
+orphan: inode 18, a file with nlink 0 and no name; xv6 frees it at the next boot
+damaged/orphan.img: 0 problems, 1 orphan

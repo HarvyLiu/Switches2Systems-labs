@@ -1,0 +1,5 @@
+# The course's pinned Rust, with the target of the course machine
+# (rust-no-std). rustup reads this file whenever cargo runs here.
+[toolchain]
+channel = "1.100.1"
+targets = ["riscv32im-unknown-none-elf"]

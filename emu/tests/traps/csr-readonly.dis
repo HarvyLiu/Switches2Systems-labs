@@ -1,0 +1,5 @@
+00010000: f1402573  csrrs x10, mhartid, x0
+00010004: f14025f3  csrrs x11, mhartid, x0
+00010008: f1406673  csrrsi x12, mhartid, 0
+0001000c: f1401073  csrrw x0, mhartid, x0
+00010010: 00100693  addi x13, x0, 1

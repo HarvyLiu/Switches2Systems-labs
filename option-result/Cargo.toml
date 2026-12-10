@@ -1,0 +1,12 @@
+[package]
+name = "option-result"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# The checks are in tests/checkpoints.rs. No tests inside the library and no
+# documentation tests, so cargo test prints one summary, not three.
+test = false
+doctest = false
+
+[dependencies]

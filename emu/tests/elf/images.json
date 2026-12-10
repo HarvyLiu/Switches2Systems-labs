@@ -1,0 +1,235 @@
+[
+  {
+    "name": "hello",
+    "how": "Part 17's `hello.c` (`greeting` in `.rodata`, `counter` in `.data`, `zeros` in `.bss`: the 16 bytes from `p_filesz` to `p_memsz`), with `start.s`, the course's `out.c` (`put_char`, `put_str`, `put_hex`) and Part 17's `mem.c`, linked with `link.ld`.",
+    "bytes": 9416,
+    "entry": "0x00010000",
+    "textBytes": 644,
+    "dataBytes": 88,
+    "steps": 1918,
+    "stops": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": false
+  },
+  {
+    "name": "tally",
+    "how": "The course's `tally.c`, built the same way: it counts the letters of a `.rodata` sentence into a 26-word `.bss` table and prints the counts of the letters in a `.data` string. Its data segment's `p_filesz`, 0x43, is not a multiple of 4.",
+    "bytes": 9392,
+    "entry": "0x00010000",
+    "textBytes": 548,
+    "dataBytes": 67,
+    "steps": 1269,
+    "stops": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": false
+  },
+  {
+    "name": "stripes",
+    "how": "The course's `stripes.c`, built the same way. It paints diagonal stripes on the screen, so it has a `.screen.bin`.",
+    "bytes": 9308,
+    "entry": "0x00010000",
+    "textBytes": 460,
+    "dataBytes": 24,
+    "steps": 7441,
+    "stops": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": true
+  },
+  {
+    "name": "bss",
+    "how": "The course's `bss.c`, built the same way: a `.bss` table of 64 words, the 256 bytes from `p_filesz` to `p_memsz` of the data segment. It prints how many of the 64 words are 0: 0x00000040 when the loader zero-fills them. In the file, the bytes after the segment's `p_filesz` are other sections, not zeros: a loader that copies `p_memsz` bytes from the file puts them in the table and prints a smaller count.",
+    "bytes": 9336,
+    "entry": "0x00010000",
+    "textBytes": 532,
+    "dataBytes": 36,
+    "steps": 876,
+    "stops": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": false
+  },
+  {
+    "name": "entry",
+    "how": "hello, linked with `entry.ld` (`link.ld` without `KEEP(*(.text.start))`) and `start.o` last, so `_start` is not the first instruction: `e_entry` is 0x00010268. It runs like hello only if the PC starts at `e_entry`.",
+    "bytes": 9416,
+    "entry": "0x00010268",
+    "textBytes": 644,
+    "dataBytes": 88,
+    "steps": 1918,
+    "stops": "exited",
+    "exitCode": 0,
+    "message": "The program stored 0 to EXIT (0xffff000c), so it exited with code 0.",
+    "screen": false
+  },
+  {
+    "name": "bad-short",
+    "how": "Patched: the first 40 bytes of hello.elf, shorter than the 52-byte ELF header: `e_phentsize` and `e_phnum` (bytes 42-45) are past its end.",
+    "bytes": 40,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-magic",
+    "how": "Patched: hello.elf with byte 1, the 'E' (0x45) of the magic number, changed to 'X' (0x58).",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-class",
+    "how": "hello built for RV64 (`-march=rv64im -mabi=lp64`) with the same `start.s` and `link.ld`: a real 64-bit ELF file (`EI_CLASS` = 2, ELFCLASS64).",
+    "bytes": 9888,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-endian",
+    "how": "Patched: hello.elf with byte 5, `EI_DATA`, set to 2 (ELFDATA2MSB, big-endian).",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-machine",
+    "how": "Patched: hello.elf with `e_machine` (bytes 18-19) set to 62, EM_X86_64.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-object",
+    "how": "`hello.o`, the object file of hello.c, not linked: `e_type` = 1 (ET_REL), and no program headers.",
+    "bytes": 2692,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-phentsize",
+    "how": "Patched: hello.elf with `e_phentsize` (bytes 42-43) set to 56, the size of an ELF64 program header. Its program headers are still 32 bytes each.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-phdr",
+    "how": "Patched: the first 64 bytes of hello.elf: the 52-byte ELF header and 12 bytes of the program header table, which is 96 bytes long (3 headers of 32 bytes at offset 52). The table runs past the end of the file.",
+    "bytes": 64,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-phoff-wrap",
+    "how": "Patched: hello.elf with `e_phoff` (bytes 28-31) set to 0xffffffe0, far past the end of the file: `e_phoff + e_phnum * 32` (3 headers) wraps around to 0x40 in 32 bits.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-filesz",
+    "how": "Patched: hello.elf with the data segment's `p_filesz` (bytes 132-135) set to 0x78, more than its `p_memsz`, 0x68.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-truncated",
+    "how": "Patched: the first 8256 bytes (0x2040) of hello.elf: the file ends inside the data segment, whose 0x58 bytes start at file offset 0x2000.",
+    "bytes": 8256,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-offset-wrap",
+    "how": "Patched: hello.elf with the data segment's `p_offset` (bytes 120-123) set to 0xffffffc0, far past the end of the file: `p_offset + p_filesz` (0x58) wraps around to 0x18 in 32 bits.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-outside",
+    "how": "hello linked with `outside.ld` (`link.ld` with RAM at 0x00080000 instead of 0x00020000): its data segment starts at 0x00080000, the end of the machine's RAM.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-wrap",
+    "how": "Patched: hello.elf with the data segment's `p_vaddr` (program header 2, bytes 124-127) set to 0xffffff98: `p_vaddr + p_memsz` (0x68) wraps around to 0 in 32 bits.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-straddle",
+    "how": "Patched: hello.elf with the data segment's `p_vaddr` (bytes 124-127) set to 0x0007fff0: the segment starts inside RAM, but its 0x68 bytes run 0x58 bytes past RAM's end, 0x00080000.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-text-addr",
+    "how": "Patched: hello.elf with the text segment's `p_vaddr` (program header 1, bytes 92-95) set to 0x00010004, not 0x00010000.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-text-words",
+    "how": "Patched: hello.elf with the text segment's `p_filesz` and `p_memsz` (bytes 100-103 and bytes 104-107) set to 0x282: not a whole number of 4-byte words.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-entry",
+    "how": "Patched: hello.elf with `e_entry` (bytes 24-27) set to 0x00020000, the start of the data segment, not an instruction of the text.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-entry-low",
+    "how": "Patched: hello.elf with `e_entry` (bytes 24-27) set to 0x0000fffc, one word below the text.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-entry-odd",
+    "how": "Patched: hello.elf with `e_entry` (bytes 24-27) set to 0x00010002: inside the text, but not a multiple of 4.",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  },
+  {
+    "name": "bad-entry-end",
+    "how": "Patched: hello.elf with `e_entry` (bytes 24-27) set to 0x00010284, the first byte after the text (0x284 bytes from 0x00010000).",
+    "bytes": 9416,
+    "stops": "refused",
+    "exitCode": null,
+    "screen": false
+  }
+]

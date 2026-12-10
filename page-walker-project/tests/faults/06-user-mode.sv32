@@ -1,0 +1,17 @@
+# 06-user-mode: U-mode: only pages with U = 1, and only the accesses R, W and X allow
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080003000 200014cf   # VA 0x00400000: a kernel page, U = 0
+word 080003004 20001853   # VA 0x00401000: read-only
+word 080003008 20001c59   # VA 0x00402000: execute-only
+word 08000300c 200020d7   # VA 0x00403000: data, not code
+access R 00400000   # step 6: U-mode may not use a page with U = 0
+access R 00401000   # a load from the read-only page
+access W 00401000   # step 8: a store to it
+access X 00402000   # a fetch from the execute-only page
+access R 00402000   # step 8: a load from it (MXR = 0)
+access X 00403000   # step 8: a fetch from a page with X = 0

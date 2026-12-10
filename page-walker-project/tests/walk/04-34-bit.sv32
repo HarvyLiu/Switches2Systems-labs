@@ -1,0 +1,12 @@
+# 04-34-bit: a PPN has 22 bits, so a PA has 34: above 4 GiB, it needs a uint64_t
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080002010 fff000d7   # VA 0x01000000: a megapage with PPN[1] = 0xfff, PA 0x3ffc00000
+word 080003000 ffffd4d7   # VA 0x00400000: PPN 0x3ffff5, PA 0x3ffff5000
+access R 00400010   # PA 0x3ffff5010: 9 hex digits
+access W 00400ff0   # a store to the same page
+access R 01012345   # PA 0x3ffc12345

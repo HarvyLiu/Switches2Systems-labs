@@ -1,0 +1,7 @@
+# Made by scripts/make-images.mjs: do not edit. No lab checkpoint reads it yet.
+# image checkpoint stops exit-code screen
+hello - exited 0 no
+panic-exit - exited 101 no
+panic-loop - limit - no
+sort-c - exited 0 yes
+sort-rust - exited 0 yes

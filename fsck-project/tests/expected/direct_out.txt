@@ -1,0 +1,3 @@
+inode 3: direct block 1 is block 2000, outside the data blocks 47-1999
+block 52: marked used in the bitmap, but nothing uses it
+damaged/direct_out.img: 2 problems, 0 orphans

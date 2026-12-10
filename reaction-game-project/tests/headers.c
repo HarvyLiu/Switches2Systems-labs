@@ -1,0 +1,50 @@
+/*
+ * tests/headers.c: c3.h and the lab's headers together in one file, with
+ * every register used once. make test compiles it for the chip with
+ * -Werror, so a typing mistake in a header, or a name two headers both
+ * define, fails the build. It is never run.
+ */
+#include "../c3.h"
+#include "../wdt.h"
+#include "../uart0.h"
+#include "../systimer.h"
+#include "../rand.h"
+#include "../game.h"
+#include "../debounce.h"
+#include "../score.h"
+#include "../frame.h"
+#include "../ring.h"
+#include "../i2c0.h"
+#include "../screen.h"
+#include "../board.h"
+#include "../play.h"
+
+uint32_t every_register(void) {
+  uint32_t sum = UART0_STATUS + UART0_FIFO + (UART_FIFO_CNT_V << UART_TXFIFO_CNT_S);
+  UART0_INT_ENA = UART_RXFIFO_FULL; UART0_INT_CLR = UART_RXFIFO_FULL; sum += UART0_CONF1;
+  SYSTEM_PERIP_CLK_EN0 |= SYS_SYSTIMER | SYS_I2C_EXT0;
+  SYSTEM_PERIP_RST_EN0 &= ~SYS_I2C_EXT0;
+  sum += GPIO_OUT + GPIO_IN + GPIO_STATUS + GPIO_PIN(1) + GPIO_FUNC_IN_SEL(SIG_I2C0_SDA) + GPIO_FUNC_OUT_SEL(4);
+  GPIO_OUT_W1TS = 1u; GPIO_OUT_W1TC = 1u; GPIO_ENABLE_W1TS = 1u; GPIO_ENABLE_W1TC = 1u; GPIO_STATUS_W1TC = 1u;
+  sum += SIG_IN_SEL + OUT_SIMPLE + SIG_I2C0_SCL;
+  IO_MUX(4) = IOMUX_GPIO_FUNC | IOMUX_DRV2 | IOMUX_FUN_IE | IOMUX_FUN_PU | IOMUX_FUN_PD;
+  INTMAP_GPIO = 1; INTMAP_UART0 = 3; INTMAP_SYSTIMER_T0 = 2;
+  sum += CPU_INT_ENABLE + CPU_INT_TYPE + CPU_INT_CLEAR + CPU_INT_PRI(1) + CPU_INT_THRESH;
+  SYSTIMER_CONF |= SYSTIMER_CLK_EN | SYSTIMER_UNIT0_WORK_EN | SYSTIMER_TARGET0_WORK_EN;
+  SYSTIMER_UNIT0_OP = SYSTIMER_UNIT0_UPDATE;
+  sum += (SYSTIMER_UNIT0_OP & SYSTIMER_UNIT0_VALUE_VALID) + SYSTIMER_UNIT0_HI + SYSTIMER_UNIT0_LO;
+  sum += SYSTIMER_TARGET0_HI + SYSTIMER_TARGET0_LO + SYSTIMER_TARGET0_CONF + SYSTIMER_COMP0_LOAD;
+  sum += SYSTIMER_INT_ENA + SYSTIMER_INT_RAW + SYSTIMER_INT_CLR;
+  sum += I2C_SCL_LOW_PERIOD + I2C_CTR + I2C_SR + I2C_TO + I2C_FIFO_CONF + I2C_DATA + I2C_INT_RAW + I2C_INT_CLR;
+  sum += I2C_SDA_HOLD + I2C_SDA_SAMPLE + I2C_SCL_HIGH_PERIOD + I2C_SCL_START_HOLD + I2C_SCL_RSTART_SETUP;
+  sum += I2C_SCL_STOP_HOLD + I2C_SCL_STOP_SETUP + I2C_CLK_CONF + I2C_COMD(0) + I2C_BASE;
+  sum += I2C_CMD(I2C_OP_WRITE, 0u, 0u, 1u, 2u) + I2C_OP_STOP + I2C_OP_READ + I2C_OP_END + I2C_OP_RSTART;
+  sum += TIMG0_WDTCONFIG0 + TIMG0_WDTCONFIG1 + TIMG0_WDTCONFIG2 + TIMG0_WDTFEED + TIMG0_WDTWPROTECT;
+  sum += TIMG1_WDTCONFIG0 + TIMG1_WDTWPROTECT + TIMG_WDT_EN + TIMG_WDT_USE_XTAL + TIMG_WDT_STG0_RESET_SYSTEM;
+  sum += RTC_RESET_STATE + RTC_WDTCONFIG0 + RTC_WDTFEED + RTC_WDTWPROTECT + RTC_SWD_CONF + RTC_SWD_WPROTECT;
+  sum += TIMG_WDT_CONF_UPDATE_EN + RTC_SWD_AUTO_FEED_EN + WDT_WKEY + SWD_WKEY;
+  sum += BTN_PIN + LED_WAIT_PIN + LED_GO_PIN + ID_GPIO + ID_TICK + ID_UART + WDT_TIMEOUT_MS;
+  sum += I2C0_OK + I2C0_NACK + I2C0_TIMEOUT + OLED_ADDR + FRAME_BYTES + SCORE_LINE_MAX + QUIET_MS + RING_SIZE;
+  sum += WAIT_MIN_MS + WAIT_SPAN_MS + TOO_SLOW_MS + SHOW_MS + LED_WAIT + LED_GO + G_SHOW + EV_READY;
+  return sum;
+}

@@ -1,0 +1,21 @@
+# 02-three-level: the three-level walk: a pointer at level 2, a pointer at level 1, then a leaf at level 0
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # VPN[2] = 0: a pointer to the level-1 table at 0x80003000
+dword 00000080003000 0000000020001001   # VPN[1] = 0: a pointer to the level-0 table at 0x80004000
+dword 00000080004000 000000002000404b   # VA 0x0: code, R and X, at PA 0x80010000
+dword 00000080004008 00000000200044c7   # VA 0x1000: data, R and W
+dword 00000080004ff8 0000000000048c43   # VA 0x1ff000: VPN[0] = 511, read-only, at a low PA
+dword 000000800027f8 0000000020001401   # VPN[2] = 255: a pointer to 0x80005000
+dword 00000080005ff8 0000000020001801   # VPN[1] = 511: a pointer to 0x80006000
+dword 00000080006ff8 000000002000804b   # VA 0x3ffffff000: the last page below 2^38
+access X 0000000000000000               # VPN[2] 0, VPN[1] 0, VPN[0] 0, offset 0
+access X 0000000000000ffc               # the same page, offset 0xffc
+access R 0000000000001010               # VPN[0] 1
+access W 0000000000001ff8               # a store to the data page
+access R 00000000001ffabc               # VPN[0] 511: the offset is kept, 0x123 * 4096 + 0xabc
+access X 0000003ffffff000               # VPN[2] 255, VPN[1] 511, VPN[0] 511
+access R 0000003ffffff09c               # the same page, offset 0x9c

@@ -1,0 +1,12 @@
+# 04-gigapage: gigapages: a leaf at level 2 maps 1 GiB, and VPN[1] and VPN[0] become part of the PA
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002008 00000000200000cf   # VA 0x40000000: a 1 GiB gigapage at PA 0x80000000 (PPN[1] = PPN[0] = 0)
+dword 00000080002018 00000010000000c3   # VA 0xc0000000: a read-only gigapage at PA 0x4000000000
+access R 0000000040000000               # the first byte: PA 0x80000000
+access W 000000007ffffff8               # the last 8 bytes: PA 0xbffffff8
+access X 0000000056789abc               # VPN[1], VPN[0] and the offset all come from the VA
+access R 00000000c1234567               # PA 0x4001234567

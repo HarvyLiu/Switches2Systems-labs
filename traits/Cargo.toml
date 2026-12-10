@@ -1,0 +1,18 @@
+[package]
+name = "pixels"
+version = "0.1.0"
+edition = "2024"
+
+# One package, two crates: the library (src/lib.rs) and the filter program
+# (src/main.rs), which uses the library by the package's name, pixels.
+[lib]
+# No documentation tests, so cargo test prints one summary for the library.
+doctest = false
+
+[[bin]]
+name = "pixels"
+path = "src/main.rs"
+# The checks are all in the library (src/tests.rs), so the program has none.
+test = false
+
+[dependencies]

@@ -1,0 +1,2 @@
+Clue 1. Go into the folder hunt/cellar with cd, and list what is in it
+with ls. Then read the file clue2.txt.

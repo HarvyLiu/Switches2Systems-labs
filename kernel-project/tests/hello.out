@@ -1,0 +1,18 @@
+kernel: 1 task
+hello from task 1
+write("hello from task 1\n", 18) answers 18
+mine!
+write(mine, 6) answers 6
+write(mine, 0) answers 0
+p
+puts prints up to the 0
+write(the kernel's memory, 16) answers -1
+write(the kernel's memory, 0) answers 0
+write(task 2's memory, 4) answers -1
+write(the last 2 bytes of my memory, 4) answers -1
+write(the last 2 bytes of my memory, 3) answers -1
+write(mine, 0xfffffff0) answers -1
+write(the console, 1) answers -1
+puts(the kernel's memory) answers -1
+system call 99 answers -1
+kernel: all tasks are done

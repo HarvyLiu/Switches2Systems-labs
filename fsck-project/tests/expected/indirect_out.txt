@@ -1,0 +1,3 @@
+inode 6: indirect block is block 3000, outside the data blocks 47-1999
+blocks 155-183: marked used in the bitmap, but nothing uses them
+damaged/indirect_out.img: 2 problems, 0 orphans

@@ -1,0 +1,5 @@
+R 00400000 fault 13 step9 A
+W 00400000 fault 15 step9 A
+R 00401000 ok 080006000 L0
+W 00401000 fault 15 step9 D
+W 00401000 fault 15 step9 D

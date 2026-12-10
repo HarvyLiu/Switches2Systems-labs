@@ -1,0 +1,11 @@
+[package]
+name = "twins"
+version = "0.1.0"
+edition = "2024"
+
+# One program per C bug, in src/bin/. Build or run one at a time:
+#   cargo build --bin uaf
+#   cargo run -q --bin uaf
+# (A plain cargo build tries them all, and most do not compile yet.)
+
+[dependencies]

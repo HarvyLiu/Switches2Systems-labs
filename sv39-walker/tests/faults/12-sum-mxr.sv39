@@ -1,0 +1,16 @@
+# 12-sum-mxr: S-mode with SUM = 1 and MXR = 1: loads and stores on U = 1 pages work, fetches still do not; loads may read X pages
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 1 mxr 1 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer
+dword 00000080003000 0000000020001001   # a pointer
+dword 00000080004000 000000002000405b   # VA 0x0: user code
+dword 00000080004008 00000000200044d7   # VA 0x1000: user data
+dword 00000080004018 0000000020004c49   # VA 0x3000: execute-only
+access R 0000000000001000               # SUM = 1: a load from a user page
+access W 0000000000001000               # and a store
+access X 0000000000000000               # S-mode never fetches from a user page
+access R 0000000000003000               # MXR = 1: a load reads an execute-only page
+access W 0000000000003000               # a store still needs W

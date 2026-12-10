@@ -1,0 +1,25 @@
+# 07-invalid: V = 0 at each level, W without R, D/A/U in a pointer, and a pointer at level 0: page faults in steps 3 and 4
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer to the level-1 table at 0x80003000
+dword 00000080003000 0000000020001001   # a pointer to the level-0 table at 0x80004000
+dword 00000080004008 0000000020004046   # VA 0x1000: V = 0, although R and W are set
+dword 00000080004010 0000000020004405   # VA 0x2000: W = 1 with R = 0, reserved
+dword 00000080004018 0000000020004801   # VA 0x3000: a pointer at level 0
+dword 00000080003008 0000000020001441   # VA 0x200000: a pointer with A set
+dword 00000080003010 0000000020001411   # VA 0x400000: a pointer with U set
+dword 00000080003018 0000000020001481   # VA 0x600000: a pointer with D set
+dword 00000080005000 0000000020004cc7   # a leaf no walk should reach
+access R 0000000040000000               # VPN[2] = 1: the root entry is 0, the walk stops at level 2
+access R 0000000000800000               # VPN[1] = 4: the level-1 entry is 0
+access R 0000000000000000               # VPN[0] = 0: the level-0 entry is 0
+access W 0000000000001000               # V = 0 wins, whatever R and W say
+access X 0000000000001000               # the cause follows the access: 12 for a fetch
+access R 0000000000002000               # W = 1 with R = 0
+access R 0000000000003000               # a pointer at level 0: no level below
+access R 0000000000200000               # A in a pointer
+access W 0000000000400000               # U in a pointer
+access X 0000000000600000               # D in a pointer

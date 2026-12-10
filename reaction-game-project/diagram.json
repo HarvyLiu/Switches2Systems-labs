@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "author": "Switches -> Systems",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "board-esp32-c3-devkitm-1",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "firmwareOffset": "0"
+      }
+    },
+    {
+      "id": "btn",
+      "type": "wokwi-pushbutton",
+      "top": 180,
+      "left": -200,
+      "attrs": {
+        "color": "green",
+        "key": "1"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "wokwi-led",
+      "top": -110,
+      "left": 200,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r1",
+      "type": "wokwi-resistor",
+      "top": -20,
+      "left": 220,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "wokwi-led",
+      "top": -110,
+      "left": 280,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "wokwi-resistor",
+      "top": -20,
+      "left": 300,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "oled",
+      "type": "board-ssd1306",
+      "top": 220,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "id": "logic1",
+      "type": "wokwi-logic-analyzer",
+      "top": 300,
+      "left": -220,
+      "attrs": {
+        "channelNames": "BTN,WAIT,GO"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      ""
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      ""
+    ],
+    [
+      "btn:1.l",
+      "esp:1",
+      "green",
+      []
+    ],
+    [
+      "btn:2.l",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "led1:A",
+      "esp:3",
+      "red",
+      []
+    ],
+    [
+      "led1:C",
+      "r1:1",
+      "black",
+      []
+    ],
+    [
+      "r1:2",
+      "esp:GND.3",
+      "black",
+      []
+    ],
+    [
+      "led2:A",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "led2:C",
+      "r2:1",
+      "black",
+      []
+    ],
+    [
+      "r2:2",
+      "esp:GND.4",
+      "black",
+      []
+    ],
+    [
+      "oled:VCC",
+      "esp:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "oled:GND",
+      "esp:GND.5",
+      "black",
+      []
+    ],
+    [
+      "oled:SDA",
+      "esp:4",
+      "purple",
+      []
+    ],
+    [
+      "oled:SCL",
+      "esp:5",
+      "gray",
+      []
+    ],
+    [
+      "logic1:D0",
+      "esp:1",
+      "green",
+      []
+    ],
+    [
+      "logic1:D1",
+      "esp:3",
+      "red",
+      []
+    ],
+    [
+      "logic1:D2",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "logic1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

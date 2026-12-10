@@ -1,0 +1,3 @@
+inode 15: indirect entry 2 is block 99999, outside the data blocks 47-1999
+block 516: marked used in the bitmap, but nothing uses it
+damaged/indirect_entry_out.img: 2 problems, 0 orphans

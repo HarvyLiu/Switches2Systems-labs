@@ -1,0 +1,8 @@
+R ffffffc000000000 ok 00000080030000 L0
+W fffffffffffff008 ok 00000080031008 L0
+R 0000004000000000 fault 13 step0 noncanonical
+R 0000007fffffffff fault 13 step0 noncanonical
+R ffffff8000000000 fault 13 step0 noncanonical
+X 8000000000000000 fault 12 step0 noncanonical
+W 0000008000000000 fault 15 step0 noncanonical
+R 0000003fffffffff ok 000000ffffffff L2 giga

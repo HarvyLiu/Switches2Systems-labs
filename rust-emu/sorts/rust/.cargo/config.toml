@@ -1,0 +1,7 @@
+# Every build in this folder is for the course machine (RV32IM, no OS),
+# linked with the Part 17 linker script, ../link.ld.
+[build]
+target = "riscv32im-unknown-none-elf"
+
+[target.riscv32im-unknown-none-elf]
+rustflags = ["-C", "link-arg=-T../link.ld"]

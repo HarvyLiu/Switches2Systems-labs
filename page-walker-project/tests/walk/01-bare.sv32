@@ -1,0 +1,9 @@
+# 01-bare: satp MODE = 0 (Bare): no translation at all, so the PA is the VA
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 00000000
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+access R 00001234   # a load: PA = VA
+access W 80002000   # a store, even to the address where a table could be
+access X fffffffc   # a fetch at the top of the address space

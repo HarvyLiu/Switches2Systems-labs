@@ -1,0 +1,3 @@
+block 48: used by inode 2, but free in the bitmap
+block 1999: marked used in the bitmap, but nothing uses it
+damaged/two_bitmap.img: 2 problems, 0 orphans

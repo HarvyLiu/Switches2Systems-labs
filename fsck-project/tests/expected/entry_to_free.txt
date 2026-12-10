@@ -1,0 +1,3 @@
+directory 1: entry "kill" names inode 8, which is free
+blocks 221-256: marked used in the bitmap, but nothing uses them
+damaged/entry_to_free.img: 2 problems, 0 orphans

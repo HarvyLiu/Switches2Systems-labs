@@ -1,0 +1,40 @@
+# The QEMU case set: the tables and U-mode accesses of docs/m7-research/vm-spec/qemu/sv32.s,
+# checked against qemu/results-default.txt (QEMU 8.2.2).
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01
+word 080002008 200000d7
+word 08000200c 20000453
+word 080003000 2000045b
+word 080003004 200010d7
+word 080003008 20001453
+word 08000300c 200018d7
+word 080003014 20001c17
+word 080003018 20002057
+word 08000301c 200010c7
+word 080003020 200010d5
+word 080003024 20001001
+access X 00400000
+access R 00401000
+access W 00401100
+access W 00401004
+access R 00401004
+access W 00401104
+access R 00402000
+access W 00401108
+access W 00402000
+access X 00403008
+access R 00404010
+access R 00405000
+access W 0040110c
+access W 00406000
+access R 00406000
+access W 00401110
+access R 00407004
+access R 00408000
+access R 00409000
+access R 00804000
+access W 00401114
+access R 00c00010

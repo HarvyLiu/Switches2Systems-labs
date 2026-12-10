@@ -1,0 +1,3 @@
+note: the log holds a committed transaction of 3 blocks; xv6 installs it at the next boot
+note: -n: checking the disk as it is, without that replay
+damaged/crash_after_commit.img: clean

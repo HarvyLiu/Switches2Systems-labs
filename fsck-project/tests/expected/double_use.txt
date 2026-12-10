@@ -1,0 +1,3 @@
+block 51: used by inode 3 and again by inode 10
+block 293: marked used in the bitmap, but nothing uses it
+damaged/double_use.img: 2 problems, 0 orphans

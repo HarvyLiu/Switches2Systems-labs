@@ -1,0 +1,14 @@
+# 06-wide-pa: a PPN has 44 bits, so a PA has 56, and the tables may sit high too: satp.PPN has 44 bits
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000012345678
+mode S sum 0 mxr 0 ad hw
+dword 00012345678000 00000048d159e401   # the root table is at 0x12345678000; a pointer to 0x12345679000
+dword 00012345679000 00000048d159e801   # a pointer to 0x1234567a000
+dword 0001234567a018 003ffffffffffcc7   # VA 0x3000: the highest page there is, PA 0xfffffffffff000
+dword 0001234567a020 0000261d950c84c3   # VA 0x4000: PA 0x987654321000
+dword 00012345679008 0000055e6f7800c7   # VA 0x200000: a megapage at PA 0x1579bde00000
+access R 0000000000003ff8               # PA 0xfffffffffffff8: 14 hex digits
+access W 0000000000003000               # a store to the same page
+access R 0000000000004321               # PA 0x987654321321
+access R 00000000002abcde               # PA 0x1579bdeabcde: 45 bits

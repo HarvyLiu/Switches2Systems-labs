@@ -1,0 +1,21 @@
+[package]
+name = "rust-no-std"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# cargo test cannot build tests for this target (there is no test crate
+# for it), so make test runs the programs on your emulator instead
+# (tests/check.sh). The same goes for the two programs below.
+test = false
+doctest = false
+
+[[bin]]
+name = "hello"
+test = false
+
+[[bin]]
+name = "oops"
+test = false
+
+[dependencies]

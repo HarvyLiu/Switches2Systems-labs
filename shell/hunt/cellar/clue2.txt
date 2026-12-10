@@ -1,0 +1,3 @@
+Clue 2. Go up one level with cd .. and then into the attic.
+The attic looks empty, but one file is hidden: its name starts with a dot.
+Find the ls option that shows every file. Run man ls and look for "all".

@@ -1,0 +1,2 @@
+directory 24: first entry is not "." naming itself
+damaged/bad_dot.img: 1 problem, 0 orphans

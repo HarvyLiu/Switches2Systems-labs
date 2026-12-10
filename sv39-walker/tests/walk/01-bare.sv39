@@ -1,0 +1,9 @@
+# 01-bare: satp MODE = 0 (Bare): no translation and no canonical check, so the PA is the VA
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 0000000000000000
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+access R 0000000000001234               # a load: PA = VA
+access W 0000000080002000               # a store, even to the address where a table could be
+access X 0000004000000000               # bit 38 set and bits 63:39 clear: under Sv39 this would fault, under Bare it is just an address

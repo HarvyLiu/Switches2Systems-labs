@@ -1,0 +1,12 @@
+[package]
+name = "ownership"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+# The checks are in tests/checkpoints.rs, so src/lib.rs has no tests of its
+# own and no documentation tests: cargo test would print empty blocks.
+test = false
+doctest = false
+
+[dependencies]

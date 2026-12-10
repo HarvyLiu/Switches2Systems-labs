@@ -1,0 +1,28 @@
+# Made by scripts/make-images.mjs: do not edit. Read by check/run.sh (make check-elf).
+# image checkpoint stops exit-code screen
+hello elf exited 0 no
+tally elf exited 0 no
+stripes elf exited 0 yes
+bss elf exited 0 no
+entry elf exited 0 no
+bad-short elf refused - no
+bad-magic elf refused - no
+bad-class elf refused - no
+bad-endian elf refused - no
+bad-machine elf refused - no
+bad-object elf refused - no
+bad-phentsize elf refused - no
+bad-phdr elf refused - no
+bad-phoff-wrap elf refused - no
+bad-filesz elf refused - no
+bad-truncated elf refused - no
+bad-offset-wrap elf refused - no
+bad-outside elf refused - no
+bad-wrap elf refused - no
+bad-straddle elf refused - no
+bad-text-addr elf refused - no
+bad-text-words elf refused - no
+bad-entry elf refused - no
+bad-entry-low elf refused - no
+bad-entry-odd elf refused - no
+bad-entry-end elf refused - no

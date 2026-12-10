@@ -1,0 +1,5 @@
+Clue 4. Programs are files too. The compass is a program, but it has to
+be built first. Go back to the lab folder (cd ~/labs/shell) and run make.
+
+Then go back to the attic and run the compass from there, by its path.
+The compass is in the lab folder, two levels up from the attic.

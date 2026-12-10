@@ -1,0 +1,30 @@
+# user: the user page table of xv6's first process, init, at its first system call (break syscall): user-mode accesses
+# (made by scripts/make-sv39-walks.mjs from docs/m12-labs/sv39-walker/dump.txt: PTEs dumped from xv6-riscv
+# fa2ddcb running under QEMU 8.2.2 with CPUS=1; each table is printed whole: entries not listed are 0)
+sv39 1
+satp 8000000000087f52
+mode U sum 0 mxr 0 ad hw
+ram 00000080000000 00000008000000
+# the level-2 table at 0x87f52000
+dword 00000087f52000 0000000021fd3801   # [0] -------V
+dword 00000087f527f8 0000000021fd4401   # [255] -------V
+# the level-1 table at 0x87f4e000
+dword 00000087f4e000 0000000021fd3401   # [0] -------V
+# the level-0 table at 0x87f4d000
+dword 00000087f4d000 0000000021fd3c5b   # [0] -A-UX-RV
+dword 00000087f4d008 0000000021fd3017   # [1] ---U-WRV
+dword 00000087f4d010 0000000021fd2c07   # [2] -----WRV
+dword 00000087f4d018 0000000021fd28d7   # [3] DA-U-WRV
+# the level-1 table at 0x87f51000
+dword 00000087f51ff8 0000000021fd4001   # [511] -------V
+# the level-0 table at 0x87f50000
+dword 00000087f50ff0 0000000021fd58c7   # [510] DA---WRV
+dword 00000087f50ff8 000000002000184b   # [511] -A--X-RV
+access X 0000000000000000               # VA 0: init's code, R, X and U
+access W 0000000000000010               # user code is not writable
+access R 0000000000001abc               # init's data page, R, W and U
+access R 0000000000002000               # the stack guard page: valid, but U = 0, so user code cannot touch it
+access W 0000000000003ff8               # the top of the user stack
+access R 0000000000004000               # p->sz is 0x4000: nothing is mapped from here
+access W 0000003fffffe000               # TRAPFRAME (kernel/memlayout.h:63): mapped without U
+access X 0000003ffffff000               # TRAMPOLINE: mapped without U as well

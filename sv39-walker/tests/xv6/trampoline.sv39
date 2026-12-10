@@ -1,0 +1,87 @@
+# trampoline: xv6's kernel page table, just after kvminithart() turned paging on (kernel/main.c:22): the trampoline page and the kernel stack below it
+# (made by scripts/make-sv39-walks.mjs from docs/m12-labs/sv39-walker/dump.txt: PTEs dumped from xv6-riscv
+# fa2ddcb running under QEMU 8.2.2 with CPUS=1; each table is printed whole: entries not listed are 0)
+sv39 1
+satp 8000000000087fff
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000008000000
+# the level-2 table at 0x87fff000
+dword 00000087fff000 0000000021fff801   # [0] -------V
+dword 00000087fff010 0000000021ff7001   # [2] -------V
+dword 00000087fff7f8 0000000021fe6c01   # [255] -------V
+# the level-1 table at 0x87f9b000
+dword 00000087f9bff8 0000000021fe6801   # [511] -------V
+# the level-0 table at 0x87f9a000
+dword 00000087f9abf8 0000000021fd6807   # [383] -----WRV
+dword 00000087f9ac08 0000000021fd6c07   # [385] -----WRV
+dword 00000087f9ac18 0000000021fd7007   # [387] -----WRV
+dword 00000087f9ac28 0000000021fd7407   # [389] -----WRV
+dword 00000087f9ac38 0000000021fd7807   # [391] -----WRV
+dword 00000087f9ac48 0000000021fd7c07   # [393] -----WRV
+dword 00000087f9ac58 0000000021fd8007   # [395] -----WRV
+dword 00000087f9ac68 0000000021fd8407   # [397] -----WRV
+dword 00000087f9ac78 0000000021fd8807   # [399] -----WRV
+dword 00000087f9ac88 0000000021fd8c07   # [401] -----WRV
+dword 00000087f9ac98 0000000021fd9007   # [403] -----WRV
+dword 00000087f9aca8 0000000021fd9407   # [405] -----WRV
+dword 00000087f9acb8 0000000021fd9807   # [407] -----WRV
+dword 00000087f9acc8 0000000021fd9c07   # [409] -----WRV
+dword 00000087f9acd8 0000000021fda007   # [411] -----WRV
+dword 00000087f9ace8 0000000021fda407   # [413] -----WRV
+dword 00000087f9acf8 0000000021fda807   # [415] -----WRV
+dword 00000087f9ad08 0000000021fdac07   # [417] -----WRV
+dword 00000087f9ad18 0000000021fdb007   # [419] -----WRV
+dword 00000087f9ad28 0000000021fdb407   # [421] -----WRV
+dword 00000087f9ad38 0000000021fdb807   # [423] -----WRV
+dword 00000087f9ad48 0000000021fdbc07   # [425] -----WRV
+dword 00000087f9ad58 0000000021fdc007   # [427] -----WRV
+dword 00000087f9ad68 0000000021fdc407   # [429] -----WRV
+dword 00000087f9ad78 0000000021fdc807   # [431] -----WRV
+dword 00000087f9ad88 0000000021fdcc07   # [433] -----WRV
+dword 00000087f9ad98 0000000021fdd007   # [435] -----WRV
+dword 00000087f9ada8 0000000021fdd407   # [437] -----WRV
+dword 00000087f9adb8 0000000021fdd807   # [439] -----WRV
+dword 00000087f9adc8 0000000021fddc07   # [441] -----WRV
+dword 00000087f9add8 0000000021fde007   # [443] -----WRV
+dword 00000087f9ade8 0000000021fde407   # [445] -----WRV
+dword 00000087f9adf8 0000000021fde807   # [447] -----WRV
+dword 00000087f9ae08 0000000021fdec07   # [449] -----WRV
+dword 00000087f9ae18 0000000021fdf007   # [451] -----WRV
+dword 00000087f9ae28 0000000021fdf407   # [453] -----WRV
+dword 00000087f9ae38 0000000021fdf807   # [455] -----WRV
+dword 00000087f9ae48 0000000021fdfc07   # [457] -----WRV
+dword 00000087f9ae58 0000000021fe0007   # [459] -----WRV
+dword 00000087f9ae68 0000000021fe0407   # [461] -----WRV
+dword 00000087f9ae78 0000000021fe0807   # [463] -----WRV
+dword 00000087f9ae88 0000000021fe0c07   # [465] -----WRV
+dword 00000087f9ae98 0000000021fe1007   # [467] -----WRV
+dword 00000087f9aea8 0000000021fe1407   # [469] -----WRV
+dword 00000087f9aeb8 0000000021fe1807   # [471] -----WRV
+dword 00000087f9aec8 0000000021fe1c07   # [473] -----WRV
+dword 00000087f9aed8 0000000021fe2007   # [475] -----WRV
+dword 00000087f9aee8 0000000021fe2407   # [477] -----WRV
+dword 00000087f9aef8 0000000021fe2807   # [479] -----WRV
+dword 00000087f9af08 0000000021fe2c07   # [481] -----WRV
+dword 00000087f9af18 0000000021fe3007   # [483] -----WRV
+dword 00000087f9af28 0000000021fe3407   # [485] -----WRV
+dword 00000087f9af38 0000000021fe3807   # [487] -----WRV
+dword 00000087f9af48 0000000021fe3c07   # [489] -----WRV
+dword 00000087f9af58 0000000021fe4007   # [491] -----WRV
+dword 00000087f9af68 0000000021fe4407   # [493] -----WRV
+dword 00000087f9af78 0000000021fe4807   # [495] -----WRV
+dword 00000087f9af88 0000000021fe4c07   # [497] -----WRV
+dword 00000087f9af98 0000000021fe5007   # [499] -----WRV
+dword 00000087f9afa8 0000000021fe5407   # [501] -----WRV
+dword 00000087f9afb8 0000000021fe5807   # [503] -----WRV
+dword 00000087f9afc8 0000000021fe5c07   # [505] -----WRV
+dword 00000087f9afd8 0000000021fe6007   # [507] -----WRV
+dword 00000087f9afe8 0000000021fe6407   # [509] -----WRV
+dword 00000087f9aff8 000000002000180b   # [511] ----X-RV
+access X 0000003ffffff000               # TRAMPOLINE = MAXVA - PGSIZE (kernel/memlayout.h:48): uservec, mapped R and X (kernel/vm.c:47); A is still 0
+access X 0000003ffffff09c               # the same page, offset 0x9c: A is 1 now
+access R 0000003ffffff000               # R = 1: the kernel may read it
+access W 0000003ffffff000               # W = 0: nobody may write the trampoline
+access R 0000003fffffe000               # the page below TRAMPOLINE: in the kernel table, the guard page above process 0's kernel stack
+access W 0000003fffffd008               # KSTACK(0) = TRAMPOLINE - 2 * PGSIZE (kernel/memlayout.h:52): process 0's kernel stack
+access R 0000004000000000               # MAXVA = 2^38 itself: bit 38 set, bits 63:39 clear
+access R ffffffc000000000               # canonical with bit 38 set, but xv6 maps nothing above MAXVA: root entry 256 is 0

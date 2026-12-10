@@ -1,0 +1,24 @@
+# Part A: predict what three crashes of "mkdir d" leave behind.
+#
+# For each crash point, crash.py runs "mkdir d" on a fresh disk, stops it at
+# that crashpoint() and kills QEMU; then xv6 boots that disk with a correct
+# recover_from_log (xv6's own). Replace each ? with your prediction:
+#
+#   <point> recovering:  the dst numbers of the "recovering tail N dst D"
+#                        lines that boot prints, in order (such as 7 12 9),
+#                        or none if it prints no such line
+#   <point> d:           after that boot, is d in the root folder? yes or no
+#
+# You may run python3 crash.py <point> 'mkdir d' first: it prints the
+# blocks the transaction logged. Then make test-predict checks your answers
+# against the disks the crashes really left (it reads fs.img itself, so it
+# does not need your Part B).
+
+before-commit recovering: ?
+before-commit d: ?
+
+after-commit recovering: ?
+after-commit d: ?
+
+mid-install recovering: ?
+mid-install d: ?

@@ -1,0 +1,2 @@
+inode 2: size 3073 needs file block 3, but its address is 0
+damaged/size_tail.img: 1 problem, 0 orphans

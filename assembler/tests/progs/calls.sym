@@ -1,0 +1,8 @@
+00010000 _start
+00010060 after
+00010068 double
+00010070 triple
+0001007c plus_two
+00010088 inc_t1
+00010090 six_times
+000100a0 end

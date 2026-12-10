@@ -1,0 +1,21 @@
+# 08-reserved-high: bits 63:54 of a PTE: N (63), PBMT (62:61) and reserved (60:54); a machine without Svnapot and Svpbmt faults on any of them
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer to 0x80003000
+dword 00000080003000 0000000020001001   # a pointer to 0x80004000
+dword 00000080004000 00000000200040c7   # VA 0x0: a good leaf
+dword 00000080004008 80000000200044c7   # VA 0x1000: the same with bit 63 (N) set
+dword 00000080004010 20000000200048c7   # VA 0x2000: bit 61 (PBMT) set
+dword 00000080004018 0040000020004cc7   # VA 0x3000: bit 54 set, the lowest reserved bit
+dword 00000080003008 1000000020001401   # VA 0x200000: a pointer with bit 60 set
+dword 00000080005000 00000000200050c7   # a leaf no walk should reach
+dword 00000080004020 00200000200054c7   # VA 0x4000: bit 53 is the top of the PPN, not reserved
+access R 0000000000000000               # all of bits 63:54 clear
+access R 0000000000001000               # bit 63
+access W 0000000000002000               # bit 61
+access X 0000000000003000               # bit 54
+access R 0000000000200000               # bit 60 in a pointer
+access R 0000000000004010               # PPN bit 43 set: PA 0x80000080015010

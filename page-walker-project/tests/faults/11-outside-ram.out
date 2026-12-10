@@ -1,0 +1,4 @@
+R 00400000 fault 5 step2 access
+W 00400000 fault 7 step2 access
+X 00400000 fault 1 step2 access
+R 00bff000 ok 080005000 L0

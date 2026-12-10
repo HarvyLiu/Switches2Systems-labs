@@ -1,0 +1,2 @@
+block 48: used by inode 2, but free in the bitmap
+damaged/bitmap_clear.img: 1 problem, 0 orphans

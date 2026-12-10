@@ -1,0 +1,15 @@
+# relocs.txt: checkpoint 3. Run make relocs, read its output, and write
+# each answer after the = sign. make test works out each answer from your
+# own build and compares; after you change calls.s, run make relocs again.
+#
+# 1. In build/calls.o, the relocation type on the auipc of `call square`:
+call_type =
+# 2. In build/test.elf, the instruction that sum_squares now uses to call
+#    square (just its name, as objdump prints it):
+call_became =
+# 3. In build/test.elf, the number get_scale's lui loads for %hi(scale),
+#    in hex as objdump prints it (such as 0x1f):
+hi_scale =
+# 4. In build/test.elf, the offset in get_scale's lw for %lo(scale), in
+#    decimal as objdump prints it:
+lo_scale =

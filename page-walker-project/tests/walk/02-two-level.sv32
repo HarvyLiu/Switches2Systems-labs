@@ -1,0 +1,18 @@
+# 02-two-level: the two-level walk: a pointer in the root table, then a leaf at level 0 (A and D already set)
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # VPN[1] = 1: a pointer to the level-0 table at 0x80003000
+word 080002ffc 20001001   # VPN[1] = 0x3ff: the last root entry, a pointer to 0x80004000
+word 080003000 2000145b   # VA 0x00400000: code, R and X
+word 080003004 200018d7   # VA 0x00401000: data, R and W
+word 080003008 00048c53   # VA 0x00402000: read-only, at a low PA
+word 080004ffc 20001cd7   # VA 0xfffff000: the last page of the address space
+access X 00400000   # VPN[1] 1, VPN[0] 0, offset 0
+access X 00400ffc   # the same page, offset 0xffc
+access R 00401010   # VPN[0] 1
+access W 00401ffc   # a store to the data page
+access R 00402abc   # the offset is kept: 0x123 * 4096 + 0xabc
+access R fffff004   # both indexes 0x3ff

@@ -1,0 +1,24 @@
+# Made by scripts/make-images.mjs: do not edit. Read by ../check/run.sh.
+# image checkpoint stops exit-code screen
+alu alu done - no
+branches control done - no
+calls control done - no
+console devices done - no
+decode-formats memory done - no
+decode-sum control done - no
+div memory done - no
+exit exit exited 42 no
+fault-console-read devices fault - no
+fault-exit-byte exit fault - no
+fault-fetch devices fault - no
+fault-illegal devices fault - no
+fault-misaligned devices fault - no
+fault-outside devices fault - no
+fault-text-write devices fault - no
+loadstore memory done - no
+loop control done - no
+mul memory done - no
+recursion memory done - no
+screen devices done - yes
+shifts alu done - no
+sort devices done - yes

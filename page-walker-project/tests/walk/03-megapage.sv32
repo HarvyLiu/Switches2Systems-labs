@@ -1,0 +1,12 @@
+# 03-megapage: megapages: a leaf in the root table maps 4 MiB, and VPN[0] becomes part of the PA
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002008 201000d7   # VA 0x00800000: a 4 MiB megapage at PA 0x80400000 (PPN[0] = 0)
+word 08000200c 0020005b   # VA 0x00c00000: a code megapage at PA 0x00800000
+access R 00800000   # the first byte of the megapage
+access R 00abc123   # VPN[0] 0x2bc and offset 0x123 go straight into the PA
+access W 00bffffc   # the last word of the megapage
+access X 00c00010   # a fetch from the code megapage

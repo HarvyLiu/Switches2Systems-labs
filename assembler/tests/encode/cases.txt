@@ -1,0 +1,42 @@
+# cases.txt: the words of make test-encode (checkpoint 2). Each line is one
+# real instruction: its format, the fields your encoder gets, the word GNU
+# as and ld make of it, and the source. For B and J, IMM is the distance
+# from the instruction to label L, in bytes; the edges of both ranges are
+# here, which no course program reaches. Checked against GNU by
+# docs/m14-labs/assembler-runs/encode-gnu.sh in the course's repository.
+#
+# FMT OPCODE F3 F7  RD RS1 RS2 IMM WORD source
+R 0x33 0 0x00 10 11 12 0 0x00c58533 add a0, a1, a2
+R 0x33 0 0x20 5 6 7 0 0x407302b3 sub t0, t1, t2
+R 0x33 5 0x20 31 30 29 0 0x41df5fb3 sra t6, t5, t4
+R 0x33 3 0x01 18 19 20 0 0x0349b933 mulhu s2, s3, s4
+R 0x33 7 0x01 1 2 3 0 0x023170b3 remu ra, sp, gp
+I 0x13 0 0 10 11 0 -1 0xfff58513 addi a0, a1, -1
+I 0x13 0 0 10 10 0 2047 0x7ff50513 addi a0, a0, 2047
+I 0x13 0 0 10 10 0 -2048 0x80050513 addi a0, a0, -2048
+I 0x13 3 0 5 6 0 1 0x00133293 sltiu t0, t1, 1
+I 0x13 4 0 5 6 0 -1 0xfff34293 xori t0, t1, -1
+I 0x13 5 0 10 11 0 1055 0x41f5d513 srai a0, a1, 31
+I 0x03 2 0 10 2 0 -4 0xffc12503 lw a0, -4(sp)
+I 0x03 4 0 31 1 0 2047 0x7ff0cf83 lbu t6, 2047(ra)
+I 0x67 0 0 1 5 0 4 0x004280e7 jalr ra, 4(t0)
+S 0x23 2 0 0 2 1 28 0x00112e23 sw ra, 28(sp)
+S 0x23 2 0 0 2 10 -4 0xfea12e23 sw a0, -4(sp)
+S 0x23 0 0 0 11 5 -2048 0x80558023 sb t0, -2048(a1)
+S 0x23 1 0 0 12 6 2047 0x7e661fa3 sh t1, 2047(a2)
+B 0x63 0 0 0 10 0 8 0x00050463 beq a0, zero, L
+B 0x63 6 0 0 5 6 -8 0xfe62ece3 bltu t0, t1, L
+B 0x63 0 0 0 10 11 2048 0x00b500e3 beq a0, a1, L
+B 0x63 1 0 0 10 11 4092 0x7eb51ee3 bne a0, a1, L
+B 0x63 4 0 0 10 11 -4092 0x80b54263 blt a0, a1, L
+B 0x63 7 0 0 31 30 4094 0x7fefffe3 bgeu t6, t5, L
+B 0x63 5 0 0 0 0 -4096 0x80005063 bge zero, zero, L
+U 0x37 0 0 10 0 0 0xfffff 0xfffff537 lui a0, 0xfffff
+U 0x17 0 0 1 0 0 0x10 0x00010097 auipc ra, 0x10
+U 0x37 0 0 31 0 0 0x80000 0x80000fb7 lui t6, 0x80000
+J 0x6f 0 0 1 0 0 32768 0x000080ef jal ra, L
+J 0x6f 0 0 0 0 0 -43008 0x801f506f jal zero, L
+J 0x6f 0 0 1 0 0 2048 0x001000ef jal ra, L
+J 0x6f 0 0 0 0 0 -4 0xffdff06f jal zero, L
+J 0x6f 0 0 5 0 0 1048574 0x7ffff2ef jal t0, L
+J 0x6f 0 0 0 0 0 -1048576 0x8000006f jal zero, L

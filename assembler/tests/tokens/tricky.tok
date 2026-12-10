@@ -1,0 +1,17 @@
+2: NAME(.text)
+3: NAME(start) COLON(:) NAME(li) NAME(a0) COMMA(,) NUM(0x10)=16
+4: NAME(li) NAME(t0) COMMA(,) NUM(0XFFFF8000)=4294934528
+5: NAME(li) NAME(t1) COMMA(,) NUM(2048)=2048
+6: NAME(la) NAME(a1) COMMA(,) NAME(table)
+7: NAME(one) COLON(:) NAME(two) COLON(:)
+8: NAME(lw) NAME(t2) COMMA(,) NUM(-4)=-4 LPAREN(() NAME(a1) RPAREN())
+9: NAME(call) NAME(far)
+10: NAME(beq) NAME(a0) COMMA(,) NAME(zero) COMMA(,) NAME(one)
+11: NAME(far) COLON(:)
+12: NAME(ret)
+13: NAME(.data)
+14: NAME(.word) NUM(1)=1
+15: NAME(odd) COLON(:) NAME(.word) NUM(2)=2 COMMA(,) NUM(-4)=-4
+16: NAME(.align) NUM(3)=3
+17: NAME(table) COLON(:) NAME(.word) NUM(0x7fffffff)=2147483647
+18: NAME(end) COLON(:)

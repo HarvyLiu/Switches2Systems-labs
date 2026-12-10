@@ -1,0 +1,14 @@
+# 10-svade: ad svade: A = 0, or D = 0 on a store, is a page fault and nothing is written
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad svade
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080003000 20001417   # VA 0x00400000: A = 0 and D = 0
+word 080003004 20001857   # VA 0x00401000: A = 1, D = 0
+access R 00400000   # step 9: A = 0
+access W 00400000   # step 9: A comes first
+access R 00401000   # A = 1 is enough for a load
+access W 00401000   # step 9: a store needs D = 1
+access W 00401000   # still: Svade writes nothing back

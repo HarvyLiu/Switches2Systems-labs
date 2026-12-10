@@ -1,0 +1,4 @@
+Hello from bare-metal C
+counter = 0x0000002a
+zeros = 0x00000000 0x00000000 0x00000000 0x00000000
+squares[41] = 0x00000691, squares[42] = 0x00000000

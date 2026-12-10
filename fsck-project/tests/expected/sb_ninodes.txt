@@ -1,0 +1,2 @@
+superblock: 300 inodes need 19 inode blocks, but there are 13 (blocks 33-45)
+damaged/sb_ninodes.img: cannot check further

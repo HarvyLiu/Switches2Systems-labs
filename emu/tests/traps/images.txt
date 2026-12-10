@@ -1,0 +1,16 @@
+# Made by scripts/make-images.mjs: do not edit. Read by ../check/run.sh.
+# image checkpoint stops exit-code screen
+csr-readonly csr fault - no
+csr-rw csr done - no
+csr-unknown csr fault - no
+timer-counters timer done - no
+timer-mtime timer done - no
+timer-tick timer done - no
+timer-wfi timer done - no
+trap-bad-mtvec traps fault - no
+trap-ebreak traps done - no
+trap-ecall traps exited 7 no
+trap-illegal traps done - no
+trap-memory traps done - no
+trap-misaligned traps done - no
+trap-mret traps done - no

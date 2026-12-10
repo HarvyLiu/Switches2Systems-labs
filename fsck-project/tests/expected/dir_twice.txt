@@ -1,0 +1,4 @@
+directory 1: entry "a" names directory 24, which already has a name
+inode 2: file with nlink 1 is not reachable from the root
+inode 24: nlink is 2, but 3 directory entries name it
+damaged/dir_twice.img: 3 problems, 0 orphans

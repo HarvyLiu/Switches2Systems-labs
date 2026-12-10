@@ -1,0 +1,15 @@
+# 03-megapage: megapages: a leaf at level 1 maps 2 MiB, and VPN[0] becomes part of the PA
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode S sum 0 mxr 0 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002010 0000000020000c01   # VPN[2] = 2 (VAs 0x80000000 to 0xbfffffff): a pointer to 0x80003000
+dword 00000080003008 00000000200800c7   # VA 0x80200000: a 2 MiB megapage at PA 0x80200000 (PPN[0] = 0)
+dword 00000080003010 000000001000004b   # VA 0x80400000: a code megapage at PA 0x40000000
+dword 00000080003018 00000000400000c7   # VA 0x80600000: a megapage at PA 0x100000000, above 4 GiB
+access R 0000000080200000               # the first byte of the megapage
+access R 0000000080212345               # VPN[0] 0x12 and offset 0x345 go straight into the PA
+access W 00000000803ffff8               # the last 8 bytes of the megapage
+access X 0000000080400010               # a fetch from the code megapage
+access R 00000000806abcde               # PA 0x1000abcde: more than 32 bits

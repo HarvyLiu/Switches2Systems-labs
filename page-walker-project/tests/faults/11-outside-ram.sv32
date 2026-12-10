@@ -1,0 +1,13 @@
+# 11-outside-ram: a pointer to a table outside RAM: reading the PTE fails, an access fault of the access type
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 24000001   # VA 0x00400000: a pointer to 0x90000000, outside RAM
+word 080002008 20003c01   # VA 0x00800000: a pointer to 0x8000f000, the last page of RAM
+word 08000fffc 200014df   # VA 0x00bff000: its last entry
+access R 00400000   # step 2: a load access fault, cause 5
+access W 00400000   # a store access fault, cause 7
+access X 00400000   # a fetch access fault, cause 1
+access R 00bff000   # the last word of RAM is still RAM

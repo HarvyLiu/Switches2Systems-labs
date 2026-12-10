@@ -1,0 +1,3 @@
+# Build into the lab's own target folder, so make clean removes it.
+[build]
+target-dir = "../target/twins"

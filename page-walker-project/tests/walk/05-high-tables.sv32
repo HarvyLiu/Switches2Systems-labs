@@ -1,0 +1,11 @@
+# 05-high-tables: the tables themselves above 4 GiB: satp.PPN has 22 bits, so a PTE address has 34 too
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 803fff02
+mode U sum 0 mxr 0 ad hw
+ram 3fff00000 000010000
+word 3fff02004 fffc0c01   # the root table is at 0x3fff02000; a pointer to 0x3fff03000
+word 3fff02800 1230005b   # VA 0x80000000: a megapage at PA 0x48c00000
+word 3fff03014 200014d7   # VA 0x00405000: a leaf
+access R 00405678   # both PTE reads are above 4 GiB
+access X 80001000   # VPN[1] 0x200

@@ -1,0 +1,16 @@
+# Build for the ESP32-C3 (RV32IMC, no OS).
+[build]
+target = "riscv32imc-unknown-none-elf"
+
+[target.riscv32imc-unknown-none-elf]
+# linkall.x is esp-hal's linker script; esp-backtrace needs frame pointers on RISC-V.
+rustflags = [
+  "-C", "link-arg=-Tlinkall.x",
+  "-C", "force-frame-pointers",
+]
+
+[env]
+ESP_LOG = "info"
+# The app descriptor stores the build date and time; a fixed one makes the
+# image the same on every build (2026-12-03 00:00:00 UTC).
+SOURCE_DATE_EPOCH = "1796256000"

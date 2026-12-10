@@ -1,0 +1,24 @@
+# 10-user-mode: U-mode may use only pages with U = 1 (step 6), then R, W and X decide (step 8); MXR = 1 lets a U-mode load read an X page too
+# (made by scripts/make-sv39-walks.mjs; the .out file is what src/sim/vm/sv39.ts answers)
+sv39 1
+satp 8000000000080002
+mode U sum 0 mxr 1 ad hw
+ram 00000080000000 00000000010000
+dword 00000080002000 0000000020000c01   # a pointer
+dword 00000080003000 0000000020001001   # a pointer
+dword 00000080004000 000000002000405b   # VA 0x0: user code
+dword 00000080004008 00000000200044d7   # VA 0x1000: user data
+dword 00000080004010 00000000200048c7   # VA 0x2000: a page with U = 0
+dword 00000080004018 0000000020004c43   # VA 0x3000: a read-only page with U = 0
+dword 00000080004020 0000000020005059   # VA 0x4000: execute-only user code
+dword 00000080002008 00000000100000df   # VA 0x40000000: a user gigapage
+access X 0000000000000010               # U = 1, X = 1
+access R 0000000000000020               # U = 1, R = 1
+access W 0000000000000020               # code is not writable
+access W 0000000000001008               # user data
+access X 0000000000001000               # data is not executable
+access R 0000000000002000               # U = 0: the user cannot read it, although R = 1
+access W 0000000000002000               # nor write it
+access W 0000000000003000               # U = 0 and W = 0: step 6 comes before step 8
+access R 0000000000004000               # MXR = 1 in U-mode too: a load reads an execute-only user page
+access R 0000000040001000               # a user gigapage

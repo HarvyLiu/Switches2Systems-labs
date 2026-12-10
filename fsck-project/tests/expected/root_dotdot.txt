@@ -1,0 +1,4 @@
+directory 1: ".." names inode 2, but its parent is 1
+inode 1: nlink is 2, but 1 directory entry names it
+inode 2: nlink is 1, but 2 directory entries name it
+damaged/root_dotdot.img: 3 problems, 0 orphans

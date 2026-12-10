@@ -1,0 +1,42 @@
+00010000: 123452b7  lui x5, 0x12345
+00010004: 67828293  addi x5, x5, 1656
+00010008: 34029573  csrrw x10, mscratch, x5
+0001000c: 00010337  lui x6, 0x10
+00010010: f0030313  addi x6, x6, -256
+00010014: 340325f3  csrrs x11, mscratch, x6
+00010018: 07800393  addi x7, x0, 120
+0001001c: 3403b673  csrrc x12, mscratch, x7
+00010020: 340ad6f3  csrrwi x13, mscratch, 21
+00010024: 34056773  csrrsi x14, mscratch, 10
+00010028: 3401f7f3  csrrci x15, mscratch, 3
+0001002c: 34002873  csrrs x16, mscratch, x0
+00010030: 340068f3  csrrsi x17, mscratch, 0
+00010034: 05500f93  addi x31, x0, 85
+00010038: 340f9ff3  csrrw x31, mscratch, x31
+0001003c: 34002973  csrrs x18, mscratch, x0
+00010040: fff00293  addi x5, x0, -1
+00010044: 30429073  csrrw x0, mie, x5
+00010048: 304029f3  csrrs x19, mie, x0
+0001004c: 30401073  csrrw x0, mie, x0
+00010050: 30029073  csrrw x0, mstatus, x5
+00010054: 30002a73  csrrs x20, mstatus, x0
+00010058: 30001073  csrrw x0, mstatus, x0
+0001005c: 30002af3  csrrs x21, mstatus, x0
+00010060: 34429073  csrrw x0, mip, x5
+00010064: 34402b73  csrrs x22, mip, x0
+00010068: 00010337  lui x6, 0x10
+0001006c: 00730313  addi x6, x6, 7
+00010070: 34131073  csrrw x0, mepc, x6
+00010074: 34102bf3  csrrs x23, mepc, x0
+00010078: 30531073  csrrw x0, mtvec, x6
+0001007c: 30502c73  csrrs x24, mtvec, x0
+00010080: 30501073  csrrw x0, mtvec, x0
+00010084: 30102cf3  csrrs x25, misa, x0
+00010088: 30101073  csrrw x0, misa, x0
+0001008c: 30102d73  csrrs x26, misa, x0
+00010090: f1402df3  csrrs x27, mhartid, x0
+00010094: 00b00313  addi x6, x0, 11
+00010098: 34231073  csrrw x0, mcause, x6
+0001009c: 00001337  lui x6, 0x1
+000100a0: 23430313  addi x6, x6, 564
+000100a4: 34331073  csrrw x0, mtval, x6

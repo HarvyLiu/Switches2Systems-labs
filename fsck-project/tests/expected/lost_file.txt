@@ -1,0 +1,2 @@
+inode 17: file with nlink 1 is not reachable from the root
+damaged/lost_file.img: 1 problem, 0 orphans

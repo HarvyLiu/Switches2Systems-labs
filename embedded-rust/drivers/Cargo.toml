@@ -1,0 +1,20 @@
+[package]
+name = "drivers"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Checkpoint 3: two drivers written against embedded-hal 1.0's traits, not
+# against the ESP32-C3. They build for the chip (no_std), and make test runs
+# them on this computer (tests/check.rs) with a fake pin and a fake I2C bus.
+[dependencies]
+embedded-hal = "=1.0.0"
+
+[lib]
+test = false
+doctest = false
+
+# tests/check.rs prints its own PASS and FAIL lines (it has its own main).
+[[test]]
+name = "check"
+harness = false

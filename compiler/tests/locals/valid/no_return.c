@@ -1,0 +1,4 @@
+int main(void) {
+    int a = 7;
+    a = a + 1;
+}

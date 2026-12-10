@@ -1,0 +1,9 @@
+00010000 _start
+00010024 print_str
+00010038 print_str_done
+0001003c print_uint
+00010048 print_uint_loop
+00010068 end
+00020000 hello
+0002002e digits
+00020038 digits_end

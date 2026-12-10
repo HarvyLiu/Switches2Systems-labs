@@ -1,0 +1,15 @@
+# 08-sum-mxr: S-mode with SUM = 1 and MXR = 1
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode S sum 1 mxr 1 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080003004 200018d7   # VA 0x00401000: a user data page
+word 080003008 20001c5b   # VA 0x00402000: a user code page
+word 08000300c 20002049   # VA 0x00403000: execute-only, U = 0
+access R 00401000   # SUM = 1: S-mode may load from a user page
+access W 00401004   # and store to it
+access R 00402000   # and load from user code
+access X 00402000   # step 6: but S-mode never executes a user page, even with SUM = 1
+access R 00403000   # MXR = 1: a load may read an execute-only page

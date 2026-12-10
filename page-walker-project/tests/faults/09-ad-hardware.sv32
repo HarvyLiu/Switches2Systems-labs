@@ -1,0 +1,17 @@
+# 09-ad-hardware: ad hw: the walk sets A on any access and D on a store, and later accesses see the new PTE
+# (made by scripts/make-walks.mjs; the .out file is what src/sim/rv32/sv32.ts answers)
+sv32 1
+satp 80080002
+mode U sum 0 mxr 0 ad hw
+ram 080000000 000010000
+word 080002004 20000c01   # a pointer to 0x80003000
+word 080002008 2010001b   # VA 0x00800000: a megapage with A = 0
+word 080003000 20001417   # VA 0x00400000: A = 0 and D = 0
+word 080003004 20001857   # VA 0x00401000: A = 1, D = 0
+access R 00400000   # a load: the walk writes the PTE back with A = 1
+access W 00400004   # a store: now D = 1 too
+access R 00400008   # A and D are set: no write
+access W 0040000c   # no write
+access R 00401000   # A = 1 already: a load writes nothing
+access W 00401000   # a store sets D
+access X 00800010   # a megapage leaf gets its A bit too

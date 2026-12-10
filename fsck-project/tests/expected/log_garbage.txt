@@ -1,0 +1,3 @@
+log: entry 0 names block 1, outside blocks 33-1999
+log: entry 1 names block 3, outside blocks 33-1999
+damaged/log_garbage.img: 2 problems, 0 orphans

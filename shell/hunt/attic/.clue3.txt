@@ -1,0 +1,4 @@
+Clue 3. You can read a file in another folder without going there.
+Clue 4 is in the garden, inside the shed, in a file called clue4.txt.
+Read it from right here, with one cat command and no cd.
+(Hint: the garden is next to the attic, so the path starts with ..)

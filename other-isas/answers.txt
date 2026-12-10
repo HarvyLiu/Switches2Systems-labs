@@ -1,0 +1,16 @@
+# Your machine's accent: fill in each answer after the = sign,
+# using what YOUR machine shows (x86-64 and ARM64 answers differ).
+# Then run: make test
+
+# 1. The instruction main uses to call max (in sum.s).
+call =
+
+# 2. The conditional jump or branch inside max, at -O0 (in sum.s).
+branch =
+
+# 3. In gdb, step into max with stepi and print the return address.
+#    gdb names it like main+22: write it the same way.
+return_to =
+
+# 4. The instruction in max at -O1 that took the branch's place (in sum-O1.s).
+o1_max =

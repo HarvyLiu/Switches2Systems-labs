@@ -1,0 +1,31 @@
+[package]
+name = "reaction-logic"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# The game's pure logic: Part 30's rules, its debounce and its course_rand,
+# in Rust (checkpoint 3), and what the tick handler and main() share
+# (checkpoint 4). It builds for the chip (no_std) and make test runs its
+# checks on this computer, also under Miri.
+[dependencies]
+embedded-hal = "=1.0.0"
+critical-section = "=1.2.0"
+
+# On this computer there is no esp-hal to give critical_section::with its
+# meaning; the crate's own "std" feature gives one (a lock), for the checks only.
+[dev-dependencies]
+critical-section = { version = "=1.2.0", features = ["std"] }
+
+[lib]
+test = false
+doctest = false
+
+# The two test files print their own PASS and FAIL lines (each has its own main).
+[[test]]
+name = "game"
+harness = false
+
+[[test]]
+name = "shared"
+harness = false

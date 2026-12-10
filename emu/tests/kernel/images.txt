@@ -1,0 +1,14 @@
+# Made by scripts/make-images.mjs: do not edit. Read by ../check/run.sh.
+# image checkpoint stops exit-code screen
+kernel-bad-task kernel exited 0 no
+kernel-syscall kernel exited 0 no
+kernel-two-tasks kernel exited 0 no
+pmp-locked pmp exited 0 no
+pmp-mprv pmp exited 0 no
+pmp-napot pmp exited 0 no
+pmp-tor pmp exited 0 no
+user-csr user exited 0 no
+user-enter user exited 0 no
+user-mstatus user exited 0 no
+user-nopmp pmp exited 0 no
+user-timer user exited 0 no

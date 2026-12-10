@@ -1,0 +1,4 @@
+# The course's pinned Rust (setup/install-rust.sh). rustup reads this file
+# whenever cargo runs in this folder.
+[toolchain]
+channel = "1.100.1"

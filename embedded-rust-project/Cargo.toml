@@ -1,0 +1,76 @@
+[package]
+name = "game"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# src/main.rs: the reaction game on the ESP32-C3 (given). It runs only on
+# the chip, so there is nothing for cargo test to run in this package; the
+# checks are in pin/ and logic/.
+[[bin]]
+name = "game"
+test = false
+
+# Seven programs that must NOT compile. make test builds each one with
+# cargo build --release --example <name> and checks its error code.
+[[example]]
+name = "set-input"
+path = "tests/fail/set-input.rs"
+test = false
+
+[[example]]
+name = "output-read"
+path = "tests/fail/output-read.rs"
+test = false
+
+[[example]]
+name = "pin-twice"
+path = "tests/fail/pin-twice.rs"
+test = false
+
+[[example]]
+name = "input-as-output"
+path = "tests/fail/input-as-output.rs"
+test = false
+
+[[example]]
+name = "output-as-input"
+path = "tests/fail/output-as-input.rs"
+test = false
+
+[[example]]
+name = "static-refcell"
+path = "tests/fail/static-refcell.rs"
+test = false
+
+[[example]]
+name = "no-token"
+path = "tests/fail/no-token.rs"
+test = false
+
+[dependencies]
+# "unstable" is named on purpose: the game uses esp_hal::timer (the periodic
+# timer and the watchdog) and #[handler], which esp-hal 1.2.3 compiles only
+# with this feature. The versions are pinned with = and Cargo.lock is committed.
+esp-hal = { version = "=1.2.3", features = ["esp32c3", "unstable"] }
+esp-bootloader-esp-idf = { version = "=0.6.0", features = ["esp32c3"] }
+esp-println = { version = "=0.18.0", features = ["esp32c3"] }
+esp-backtrace = { version = "=0.20.0", features = ["esp32c3", "panic-handler", "println"] }
+critical-section = "=1.2.0"
+embedded-hal = "=1.0.0"
+# checkpoints 1 and 2: the course's typestate pin (pin/)
+course-pin = { path = "pin" }
+# checkpoints 3 and 4: the game's logic and what the handler shares (logic/)
+reaction-logic = { path = "logic" }
+
+[workspace]
+members = ["pin", "logic"]
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+debug = true
+lto = "fat"
+codegen-units = 1

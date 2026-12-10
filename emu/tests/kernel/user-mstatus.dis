@@ -1,0 +1,64 @@
+00010000: 301024f3  csrrs x9, misa, x0
+00010004: f11022f3  csrrs x5, mvendorid, x0
+00010008: f1202373  csrrs x6, marchid, x0
+0001000c: 0062e933  or x18, x5, x6
+00010010: f13022f3  csrrs x5, mimpid, x0
+00010014: 00596933  or x18, x18, x5
+00010018: f15022f3  csrrs x5, mconfigptr, x0
+0001001c: 00596933  or x18, x18, x5
+00010020: fff00293  addi x5, x0, -1
+00010024: 31029073  csrrw x0, mstatush, x5
+00010028: 30629073  csrrw x0, mcounteren, x5
+0001002c: 30a29073  csrrw x0, menvcfg, x5
+00010030: 31a29073  csrrw x0, menvcfgh, x5
+00010034: 3a429073  csrrw x0, pmpcfg4, x5
+00010038: 3af29073  csrrw x0, pmpcfg15, x5
+0001003c: 3c029073  csrrw x0, pmpaddr16, x5
+00010040: 3ef29073  csrrw x0, pmpaddr63, x5
+00010044: 310022f3  csrrs x5, mstatush, x0
+00010048: 30602373  csrrs x6, mcounteren, x0
+0001004c: 0062e9b3  or x19, x5, x6
+00010050: 30a022f3  csrrs x5, menvcfg, x0
+00010054: 0059e9b3  or x19, x19, x5
+00010058: 31a022f3  csrrs x5, menvcfgh, x0
+0001005c: 0059e9b3  or x19, x19, x5
+00010060: 3a4022f3  csrrs x5, pmpcfg4, x0
+00010064: 0059e9b3  or x19, x19, x5
+00010068: 3af022f3  csrrs x5, pmpcfg15, x0
+0001006c: 0059e9b3  or x19, x19, x5
+00010070: 3c0022f3  csrrs x5, pmpaddr16, x0
+00010074: 0059e9b3  or x19, x19, x5
+00010078: 3ef022f3  csrrs x5, pmpaddr63, x0
+0001007c: 0059e9b3  or x19, x19, x5
+00010080: 000012b7  lui x5, 0x1
+00010084: 80028293  addi x5, x5, -2048
+00010088: 30029073  csrrw x0, mstatus, x5
+0001008c: 30002a73  csrrs x20, mstatus, x0
+00010090: 000012b7  lui x5, 0x1
+00010094: 30029073  csrrw x0, mstatus, x5
+00010098: 30002af3  csrrs x21, mstatus, x0
+0001009c: 30001073  csrrw x0, mstatus, x0
+000100a0: 30002b73  csrrs x22, mstatus, x0
+000100a4: fff00293  addi x5, x0, -1
+000100a8: 30029073  csrrw x0, mstatus, x5
+000100ac: 30002bf3  csrrs x23, mstatus, x0
+000100b0: 30001073  csrrw x0, mstatus, x0
+000100b4: fff00293  addi x5, x0, -1
+000100b8: 3b029073  csrrw x0, pmpaddr0, x5
+000100bc: 01f00293  addi x5, x0, 31
+000100c0: 3a029073  csrrw x0, pmpcfg0, x5
+000100c4: 00000297  auipc x5, 0x0
+000100c8: 02828293  addi x5, x5, 40
+000100cc: 30529073  csrrw x0, mtvec, x5
+000100d0: 002202b7  lui x5, 0x220
+000100d4: 3002a073  csrrs x0, mstatus, x5
+000100d8: 30002c73  csrrs x24, mstatus, x0
+000100dc: 00000297  auipc x5, 0x0
+000100e0: 02028293  addi x5, x5, 32
+000100e4: 34129073  csrrw x0, mepc, x5
+000100e8: 30200073  mret
+000100ec: 30002cf3  csrrs x25, mstatus, x0
+000100f0: ffff02b7  lui x5, 0xffff0
+000100f4: 00c28293  addi x5, x5, 12
+000100f8: 0002a023  sw x0, 0(x5)
+000100fc: 00000073  ecall

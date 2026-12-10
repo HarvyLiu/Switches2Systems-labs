@@ -1,0 +1,4 @@
+# The expected results of tests/start: NAME, exit status, and the
+# console output (in NAME.out, for put_a).
+ret42 42
+put_a 42

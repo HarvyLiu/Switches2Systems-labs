@@ -1,0 +1,13 @@
+# tiny.trace: twelve requests to follow by hand
+alloc 0 24
+alloc 1 40
+alloc 2 24
+alloc 3 8
+free 2
+free 1
+alloc 4 8
+free 0
+free 3
+alloc 5 8
+free 4
+free 5

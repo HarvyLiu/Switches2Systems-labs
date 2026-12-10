@@ -1,0 +1,26 @@
+# images.txt: the course programs make test-run runs on your emulator
+# (copied from labs/emu/tests by the course). Each one: its name, the exit
+# status it ends with ("fault": it faults on purpose, exit status 1 and a
+# message on stderr), and whether it draws on the screen.
+alu 0 no
+branches 0 no
+calls 0 no
+console 0 no
+decode-formats 0 no
+decode-sum 0 no
+div 0 no
+exit 42 no
+fault-console-read fault no
+fault-exit-byte fault no
+fault-fetch fault no
+fault-illegal fault no
+fault-misaligned fault no
+fault-outside fault no
+fault-text-write fault no
+loadstore 0 no
+loop 0 no
+mul 0 no
+recursion 0 no
+screen 0 yes
+shifts 0 no
+sort 0 yes
