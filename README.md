@@ -133,3 +133,12 @@ make clean    # remove everything make built
 
 Many chapters ask you to paste the output of a command into the page. The
 page checks it in your browser: nothing is uploaded.
+
+## 7. License
+
+The labs are under the MIT license (`LICENSE` in this folder): you may use,
+change and share them, keeping the copyright notice. A folder with its own
+license file keeps that license: each xv6 lab folder is xv6-riscv's code under
+xv6's MIT license (`LICENSE`, or `LICENSE-xv6` where only some files come
+from xv6), and `cow-project/user/cowtest.c` is MIT's test program under the
+same license, as its header says.
