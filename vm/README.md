@@ -52,8 +52,11 @@ The exit status is the low 8 bits of what `main` returns, as on your
 emulator. Both tools stop with exit status 1 and one line on stderr,
 `FILE:LINE: error: MESSAGE`, for a program they cannot take (a front-end
 error, or something the bytecode cannot hold); with 2 for a wrong command
-line; with 3 when a run cannot go on (no `main`, or more calls in
-progress than the tool allows). Both are always built with
+line; with 3 when a run cannot go on (no `main`, a call to a function
+that is declared but never defined, or more calls in progress than the
+tool allows). For the call with no definition, the course's s2walk
+prints `s2walk: FILE:LINE: 'f' has no definition to run` (`f` being the
+function's name) when the call runs. Both are always built with
 AddressSanitizer and UBSan: a bug that reads outside an array, or C's
 undefined behavior such as a signed overflow, stops them with a report
 instead of a wrong answer. A walker calls itself in C for every call in
@@ -99,6 +102,9 @@ gives on the course's emulator, not what gcc gives: your tools must
 follow s2cc and your RV32 machine, not the host's C. The rules are the
 ones your emulator's `exec.c` already has (emu-alu, emu-memory); write
 them again in `rv32.h`, and use `rv32.h` in both tools.
+It also holds a few programs for what Part 37's tests never try:
+`&&` and `||` returned as values, the order of a call's arguments, and
+a `return` from inside loops (`return_loop.c`).
 
 Each test runs under `timeout 10`, with `ASAN_OPTIONS=exitcode=99` and
 `UBSAN_OPTIONS=exitcode=99`, so a sanitizer report shows as `exit status
@@ -134,7 +140,14 @@ counts exactly, so both follow one rule:
 
 - **s2walk:** every call of `eval` or `exec` adds 1 to `walk_visits`,
   once per node it visits (a function's body block and its `return`
-  count too). `return 1 - 2;` in a `main` is 5 visits.
+  count too). `return 1 - 2;` in a `main` is 5 visits. Each time the
+  run reaches a node is one call and one visit (a loop's condition is
+  visited on every round), and nothing else is: `run_function` and a
+  native are not visits, a parameter's `ND_DECL` is never visited, `=`
+  evaluates only its right side, and the side of `&&` or `||` that does
+  not run is not visited. The count goes on over every call of the
+  program's functions; `walk_main.c` prints it once, after `main` has
+  returned.
 - **s2vm:** every instruction the loop fetches adds 1 to
   `vm_dispatches`, before its `switch`. Operand bytes are not
   instructions. A native call (`putchar`) is one dispatch, its `CALL`.
@@ -165,11 +178,13 @@ main: parameters 0, slots 2, bytes 16, constants 3
 The header is `NAME: parameters A, slots S, bytes B, constants K`. An
 instruction line is the offset (`%4d`), two spaces, `line N` (padded to 8
 characters) where the line differs from the byte before (and at offset
-0), else 8 spaces, two spaces, then the instruction: its name
-(`%-13s`), and for an instruction with an operand, a space and the
-operand (`%3d`); `CONSTANT` adds `  ; VALUE`, `CALL` adds `  ; NAME`,
-and the three jumps add `  ; to OFFSET`, the offset they go to. The
-`.dis` files in `tests/bytecode` show every kind.
+0), else 8 spaces, two spaces, then the instruction. An instruction
+with no operand is its name alone, with nothing after it (`POP`). One
+with an operand is its name padded to 13 characters (`%-13s`), a space
+and the operand (`%3d`); `CONSTANT` adds `  ; VALUE`, `CALL` adds
+`  ; NAME`, and the three jumps add `  ; to OFFSET`, the offset they go
+to. Every line ends with a newline, with no space before it. The `.dis`
+files in `tests/bytecode` show every kind.
 
 `./s2vm -T` prints, before each instruction it runs, the stack (10
 spaces, then the values in brackets from the bottom up, `[0 3 10]`), then
@@ -220,15 +235,60 @@ the loops with `break` and `continue`, and calls, including to
 `putchar` and `sp_aligned` (natives: `program.c`'s `find_native` gives
 the C function for each; `sp_aligned` answers 1, since the walker has no
 RV32 stack pointer). The operands of a binary operator run left first,
-then right, as in s2cc's code (`tests/rv32/assign_order.c`).
+then right, as in s2cc's code (`tests/rv32/assign_order.c`), and so do
+a call's arguments (`tests/rv32/call_args_order.c`).
+
+`walk.c` has three functions. `eval` returns an expression's value.
+`exec` runs a statement and returns how it ended, a `Flow`: `NORMAL`,
+or `BROKE`, `CONTINUED` or `RETURNED` on their way out of the blocks
+around them. A block stops at the first statement that does not end
+`NORMAL`; the nearest loop takes `BROKE` and `CONTINUED`;
+`run_function` takes `RETURNED` (the value is in the frame). A function
+that ends without `return` gives 0, `main` too, as s2cc's code does.
+The comments in `walk.c` say what each node kind needs.
+
+`make check-walk` also runs `check-walk-expr` first. Its `SKIP` lines
+are the three Part 37 programs whose `main` is in a client (above); they
+count neither as passing nor as failing.
 
 ### vm-bytecode (`check-chunk`, `check-disasm`)
 
 `chunk.c`: three growing arrays (the code, a line for each byte, the
-constants), each grown when full, as in Part 14's vector-project.
-`check-chunk` counts how often the capacity changes: growing by a fixed
-step is too slow. `add_constant` adds a new entry on every call and
-returns its index. `debug.c`: the formats above.
+constants), each grown when full, as in Part 14's vector-project. In
+`vm.h`'s `Chunk`, `code` and `lines` share one `count` and one
+`capacity` (each byte has its line, so they grow together); the pool
+has its own in `constants`. `init_chunk` sets every count and capacity
+to 0 and every pointer to `NULL`, whatever the struct held before;
+`free_chunk` frees the three arrays and leaves the chunk as `init_chunk`
+does. `add_constant` adds a new entry on every call, even for a value
+the pool already has, and returns its index (0 for the first).
+
+`check-chunk` runs `tests/chunk/chunk_test.c` (read it), which calls
+your four functions directly: on a chunk full of garbage, `init_chunk`;
+100,000 `write_chunk` calls, each byte and line read back; at most 40
+changes of `capacity` in those writes (growing by a fixed step is too
+slow: double it); 300 `add_constant` calls, each returning its call's
+number, at most 20 changes of the pool's capacity, and the code left
+alone; `free_chunk`; and the chunk used again after it. It runs under
+AddressSanitizer, so a write past an array's end, or a use of the old
+pointer after `realloc` has moved the array, stops it with a report;
+and at exit, LeakSanitizer reports an array that `free_chunk` did not
+free. The driver's `PASS` lines before such a stop are still printed.
+
+`debug.c`: the formats above, for any function `s2vm -d` gives it
+(`vm_main.c` calls `disassemble_function` for each function with code).
+The header's numbers are the function's `arity`, `slots`, its chunk's
+`count` and its pool's `count`. The operand sizes are `vm.h`'s: one
+byte for `CONSTANT`, `GET_LOCAL`, `SET_LOCAL` and `CALL`, none for the
+others, and two for the jumps. `CONSTANT`'s value is the pool entry its
+operand names; `CALL`'s name is the function its operand names in the
+program's table (`p->items`). A jump's operand is a distance: its two
+bytes read as one number, high byte first, counted from the byte after
+the operand, forward for `JUMP` and `JUMP_IF_FALSE` and backward for
+`LOOP` (`tests/bytecode/wide_jumps.bc` jumps more than 255 bytes both
+ways, so both bytes count). Its line shows that distance as the operand
+and the offset it leads to after `; to`. `disassemble_instruction`
+returns the offset of the next instruction.
 
 ### vm-dispatch (`check-dispatch`)
 

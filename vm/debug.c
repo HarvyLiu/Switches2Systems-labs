@@ -6,7 +6,9 @@
  * (README, "The output formats").
  *
  * TODO disasm: the two functions. op_names (program.c) has each
- * instruction's name.
+ * instruction's name; vm.h says which operand each takes and how wide it
+ * is. The README's "vm-bytecode" section says what each number is (the
+ * header's, CALL's name, a jump's distance and target).
  */
 #include <stdio.h>
 #include <stdlib.h>

@@ -1,0 +1,45 @@
+; wide_jumps.bc: two jumps longer than 255 bytes, so a distance needs both
+; of its bytes, high byte first (no other test jumps that far). Each
+; GET_LOCAL 0  POP pushes i and drops it again: 3 bytes that change
+; nothing, 86 of them between the JUMP_IF_FALSE and its target.
+; status: 3
+function main 0 1       ; slot 0 is i
+        CONSTANT 0
+        SET_LOCAL 0     ; i = 0
+        POP
+top:
+        GET_LOCAL 0
+        CONSTANT 3
+        LT
+        JUMP_IF_FALSE done      ; while (i < 3)
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0  POP  GET_LOCAL 0  POP
+        GET_LOCAL 0
+        CONSTANT 1
+        ADD
+        SET_LOCAL 0     ; i = i + 1
+        POP
+        LOOP top
+done:
+        GET_LOCAL 0
+        RETURN

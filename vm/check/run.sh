@@ -471,6 +471,11 @@ checkpoint() {
             fi
         fi
     done < "$B/list"
+    if [ $total -eq 0 ]; then
+        echo "  FAIL  check-$cp: no tests were found, so nothing was checked."
+        echo "check-$cp: 0 of 0 tests pass."
+        return 1
+    fi
     if [ $pass -eq $total ]; then
         echo "check-$cp: all $total tests pass."
         return 0

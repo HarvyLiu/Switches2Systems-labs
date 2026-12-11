@@ -9,7 +9,19 @@
  * for ADD, SUB, MUL, DIV and REM, and emu-alu's "compute on uint32_t";
  * emu-memory's table for division by zero and INT_MIN / -1). Here they
  * work on int32_t values instead of registers. check-walk's tests/rv32
- * programs try the corner cases.
+ * programs try the corner cases; the comment at the top of each says
+ * what s2cc's code gives there, and tests/expected.txt has its status.
+ *
+ * Three things to keep in mind:
+ * - None of the six may do anything C leaves undefined: the tools are
+ *   built with UBSan, which stops them (README, "Build and run"). So the
+ *   wrapping ones compute on uint32_t, where C defines the wraparound.
+ *   Turning the uint32_t result back into int32_t is fine: C leaves it to
+ *   the compiler, and gcc keeps the same 32 bits.
+ * - Where C's / and % are defined, they already give what RV32's div and
+ *   rem give (both round toward zero): use them there.
+ * - The other two cases of / and % must give the machine's results
+ *   without ever doing C's / or % on them.
  */
 #ifndef RV32_H
 #define RV32_H
@@ -62,7 +74,7 @@ static inline int32_t rv_div(int32_t a, int32_t b)
     return rv32_todo("rv_div");
 }
 
-/* a % b, as RV32's rem */
+/* a % b, as RV32's rem: the same two cases */
 static inline int32_t rv_rem(int32_t a, int32_t b)
 {
     (void)a, (void)b;

@@ -5,8 +5,12 @@
  * vector-project did: when it is full, double its capacity (8 at first)
  * with realloc.
  *
+ * code and lines share the chunk's count and capacity (each byte has its
+ * line); the pool has its own count and capacity (vm.h).
+ *
  * TODO chunk: the four functions. check-chunk's driver
- * (tests/chunk/chunk_test.c) calls them directly, under AddressSanitizer.
+ * (tests/chunk/chunk_test.c) calls them directly, under AddressSanitizer;
+ * the README ("vm-bytecode") lists what it checks.
  */
 #include <stdio.h>
 #include <stdlib.h>

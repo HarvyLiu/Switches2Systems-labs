@@ -2,8 +2,10 @@
  * chunk_test.c: check-chunk's driver (given). It calls your chunk.c
  * directly; the checker builds it with AddressSanitizer and UBSan, so a
  * write past the end of an array, or a use of memory that realloc has
- * moved, stops it with a report. It prints one line per test in the
- * checker's format and exits 1 if any failed.
+ * moved, stops it with a report (and LeakSanitizer reports, at exit, an
+ * array that free_chunk did not free). It prints one line per test in the
+ * checker's format and exits 1 if any failed. Its stdout is line-buffered,
+ * so the lines printed before a sanitizer stops it are not lost.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -34,6 +36,8 @@ int main(void)
 {
     char why[200];
     Chunk c;
+
+    setvbuf(stdout, NULL, _IOLBF, 0);   /* each line out at once (above) */
 
     /* A chunk full of garbage, as a local variable is before init_chunk. */
     for (size_t i = 0; i < sizeof c; i++)

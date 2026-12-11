@@ -1,0 +1,188 @@
+main: parameters 0, slots 1, bytes 285, constants 3
+   0  line 7    CONSTANT        0  ; 0
+   2  line 8    SET_LOCAL       0
+   4  line 9    POP
+   5  line 11   GET_LOCAL       0
+   7  line 12   CONSTANT        1  ; 3
+   9  line 13   LT
+  10  line 14   JUMP_IF_FALSE 269  ; to 282
+  13  line 15   GET_LOCAL       0
+  15            POP
+  16            GET_LOCAL       0
+  18            POP
+  19            GET_LOCAL       0
+  21            POP
+  22            GET_LOCAL       0
+  24            POP
+  25  line 16   GET_LOCAL       0
+  27            POP
+  28            GET_LOCAL       0
+  30            POP
+  31            GET_LOCAL       0
+  33            POP
+  34            GET_LOCAL       0
+  36            POP
+  37  line 17   GET_LOCAL       0
+  39            POP
+  40            GET_LOCAL       0
+  42            POP
+  43            GET_LOCAL       0
+  45            POP
+  46            GET_LOCAL       0
+  48            POP
+  49  line 18   GET_LOCAL       0
+  51            POP
+  52            GET_LOCAL       0
+  54            POP
+  55            GET_LOCAL       0
+  57            POP
+  58            GET_LOCAL       0
+  60            POP
+  61  line 19   GET_LOCAL       0
+  63            POP
+  64            GET_LOCAL       0
+  66            POP
+  67            GET_LOCAL       0
+  69            POP
+  70            GET_LOCAL       0
+  72            POP
+  73  line 20   GET_LOCAL       0
+  75            POP
+  76            GET_LOCAL       0
+  78            POP
+  79            GET_LOCAL       0
+  81            POP
+  82            GET_LOCAL       0
+  84            POP
+  85  line 21   GET_LOCAL       0
+  87            POP
+  88            GET_LOCAL       0
+  90            POP
+  91            GET_LOCAL       0
+  93            POP
+  94            GET_LOCAL       0
+  96            POP
+  97  line 22   GET_LOCAL       0
+  99            POP
+ 100            GET_LOCAL       0
+ 102            POP
+ 103            GET_LOCAL       0
+ 105            POP
+ 106            GET_LOCAL       0
+ 108            POP
+ 109  line 23   GET_LOCAL       0
+ 111            POP
+ 112            GET_LOCAL       0
+ 114            POP
+ 115            GET_LOCAL       0
+ 117            POP
+ 118            GET_LOCAL       0
+ 120            POP
+ 121  line 24   GET_LOCAL       0
+ 123            POP
+ 124            GET_LOCAL       0
+ 126            POP
+ 127            GET_LOCAL       0
+ 129            POP
+ 130            GET_LOCAL       0
+ 132            POP
+ 133  line 25   GET_LOCAL       0
+ 135            POP
+ 136            GET_LOCAL       0
+ 138            POP
+ 139            GET_LOCAL       0
+ 141            POP
+ 142            GET_LOCAL       0
+ 144            POP
+ 145  line 26   GET_LOCAL       0
+ 147            POP
+ 148            GET_LOCAL       0
+ 150            POP
+ 151            GET_LOCAL       0
+ 153            POP
+ 154            GET_LOCAL       0
+ 156            POP
+ 157  line 27   GET_LOCAL       0
+ 159            POP
+ 160            GET_LOCAL       0
+ 162            POP
+ 163            GET_LOCAL       0
+ 165            POP
+ 166            GET_LOCAL       0
+ 168            POP
+ 169  line 28   GET_LOCAL       0
+ 171            POP
+ 172            GET_LOCAL       0
+ 174            POP
+ 175            GET_LOCAL       0
+ 177            POP
+ 178            GET_LOCAL       0
+ 180            POP
+ 181  line 29   GET_LOCAL       0
+ 183            POP
+ 184            GET_LOCAL       0
+ 186            POP
+ 187            GET_LOCAL       0
+ 189            POP
+ 190            GET_LOCAL       0
+ 192            POP
+ 193  line 30   GET_LOCAL       0
+ 195            POP
+ 196            GET_LOCAL       0
+ 198            POP
+ 199            GET_LOCAL       0
+ 201            POP
+ 202            GET_LOCAL       0
+ 204            POP
+ 205  line 31   GET_LOCAL       0
+ 207            POP
+ 208            GET_LOCAL       0
+ 210            POP
+ 211            GET_LOCAL       0
+ 213            POP
+ 214            GET_LOCAL       0
+ 216            POP
+ 217  line 32   GET_LOCAL       0
+ 219            POP
+ 220            GET_LOCAL       0
+ 222            POP
+ 223            GET_LOCAL       0
+ 225            POP
+ 226            GET_LOCAL       0
+ 228            POP
+ 229  line 33   GET_LOCAL       0
+ 231            POP
+ 232            GET_LOCAL       0
+ 234            POP
+ 235            GET_LOCAL       0
+ 237            POP
+ 238            GET_LOCAL       0
+ 240            POP
+ 241  line 34   GET_LOCAL       0
+ 243            POP
+ 244            GET_LOCAL       0
+ 246            POP
+ 247            GET_LOCAL       0
+ 249            POP
+ 250            GET_LOCAL       0
+ 252            POP
+ 253  line 35   GET_LOCAL       0
+ 255            POP
+ 256            GET_LOCAL       0
+ 258            POP
+ 259            GET_LOCAL       0
+ 261            POP
+ 262            GET_LOCAL       0
+ 264            POP
+ 265  line 36   GET_LOCAL       0
+ 267            POP
+ 268            GET_LOCAL       0
+ 270            POP
+ 271  line 37   GET_LOCAL       0
+ 273  line 38   CONSTANT        2  ; 1
+ 275  line 39   ADD
+ 276  line 40   SET_LOCAL       0
+ 278  line 41   POP
+ 279  line 42   LOOP          277  ; to 5
+ 282  line 44   GET_LOCAL       0
+ 284  line 45   RETURN

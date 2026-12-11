@@ -1,7 +1,7 @@
 # The expected results of labs/vm's own tests, made by scripts/vm-tests.mjs: do not edit.
 # rv32/ and extra/: the exit status of the course's s2cc's code for the same program on the
 # Part 17 reference emulator (its console output, if any, is in NAME.out next to it). Not
-# gcc's: C leaves these results undefined or unspecified (gcc -O0 gives 0 for rv32/neg_min).
+# gcc's: C leaves these results undefined or unspecified.
 # bytecode/: the exit status (the "; status:" line of NAME.bc) and the dispatches (s2vm -c).
 # visits/: what s2walk -s counts for Part 37's program (README, "Counting").
 rv32/and_value                    1
@@ -16,6 +16,7 @@ rv32/min_div                      3
 rv32/neg_min                      1
 rv32/or_value                     1
 rv32/rem_zero                     7
+rv32/return_loop                  43
 rv32/wrap_add                     128
 rv32/wrap_mul                     1
 rv32/wrap_sub                     127
@@ -32,6 +33,7 @@ bytecode/loop3                    6 46
 bytecode/precedence               14 6
 bytecode/rv32                     8 20
 bytecode/while_sum                55 162
+bytecode/wide_jumps               3 555
 visits/return/valid/return_2      3
 visits/binary/valid/precedence    7
 visits/if/valid/short_div         4
