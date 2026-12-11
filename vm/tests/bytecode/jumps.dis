@@ -1,0 +1,15 @@
+main: parameters 0, slots 0, bytes 28, constants 6
+   0  line 5    CONSTANT        0  ; 1
+   2  line 6    JUMP_IF_FALSE   2  ; to 7
+   5  line 7    CONSTANT        1  ; 10
+   7  line 9    CONSTANT        2  ; 0
+   9  line 10   JUMP_IF_FALSE   3  ; to 15
+  12  line 11   CONSTANT        3  ; 1000
+  14  line 12   ADD
+  15  line 14   JUMP            0  ; to 18
+  18  line 16   JUMP            3  ; to 24
+  21  line 17   CONSTANT        4  ; 5000
+  23  line 18   ADD
+  24  line 20   CONSTANT        5  ; 7
+  26  line 21   ADD
+  27  line 22   RETURN

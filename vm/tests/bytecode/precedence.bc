@@ -1,0 +1,10 @@
+; precedence.bc: 2 + 3 * 4 by hand: the code of Part 37's
+; tests/binary/valid/precedence.c, without the implicit return at the end.
+; status: 14
+function main 0 0
+        CONSTANT 2
+        CONSTANT 3
+        CONSTANT 4
+        MUL             ; 3 * 4 first: it is deeper in the tree
+        ADD
+        RETURN

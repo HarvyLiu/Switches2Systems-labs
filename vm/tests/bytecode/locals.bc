@@ -1,0 +1,14 @@
+; locals.bc: SET_LOCAL leaves the value on the stack (= is an
+; expression), so 10 + (x = 5) is 15; then times y.
+; status: 45
+function main 0 2       ; slot 0 is x, slot 1 is y
+        CONSTANT 3
+        SET_LOCAL 1     ; y = 3
+        POP
+        CONSTANT 10
+        CONSTANT 5
+        SET_LOCAL 0     ; x = 5, and 5 stays
+        ADD             ; 10 + 5
+        GET_LOCAL 1
+        MUL             ; 15 * 3
+        RETURN

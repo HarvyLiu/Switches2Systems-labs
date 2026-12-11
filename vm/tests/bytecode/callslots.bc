@@ -1,0 +1,24 @@
+; callslots.bc: CALL makes the callee's slots after its arguments,
+; set to 0; RETURN takes them away again.
+; status: 123
+; run: functions
+function sum3 2 3       ; slots 0 and 1: the arguments; slot 2: t
+        GET_LOCAL 2     ; 0
+        GET_LOCAL 0
+        ADD
+        GET_LOCAL 1
+        ADD
+        SET_LOCAL 2     ; t = 0 + a + b
+        POP
+        GET_LOCAL 2
+        RETURN
+function main 0 1
+        CONSTANT 100
+        SET_LOCAL 0
+        POP
+        CONSTANT 20
+        CONSTANT 3
+        CALL sum3       ; 23
+        GET_LOCAL 0
+        ADD             ; 123
+        RETURN

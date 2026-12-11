@@ -1,0 +1,14 @@
+main: parameters 0, slots 0, bytes 18, constants 5
+   0  line 5    CONSTANT        0  ; 100
+   2  line 6    CONSTANT        1  ; 7
+   4  line 7    SUB
+   5  line 8    CONSTANT        2  ; 10
+   7  line 9    DIV
+   8  line 10   CONSTANT        3  ; 4
+  10  line 11   REM
+  11  line 12   NEG
+  12  line 13   BITNOT
+  13  line 14   NOT
+  14  line 15   CONSTANT        4  ; 40
+  16  line 16   ADD
+  17  line 17   RETURN

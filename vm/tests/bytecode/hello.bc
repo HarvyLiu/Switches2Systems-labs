@@ -1,0 +1,15 @@
+; hello.bc: putchar is a native: CALL pops its argument and pushes
+; what it returns. The 5 at the bottom must still be there at the end.
+; status: 5
+function main 0 0
+        CONSTANT 5
+        CONSTANT 72
+        CALL putchar    ; prints H
+        POP
+        CONSTANT 105
+        CALL putchar    ; prints i
+        POP
+        CONSTANT 10
+        CALL putchar    ; a newline
+        POP
+        RETURN          ; the 5

@@ -1,0 +1,23 @@
+; factorial.bc: fact(5) with a call frame for each call. The argument
+; is slot 0 of the callee.
+; status: 120
+; run: functions
+function fact 1 1
+        GET_LOCAL 0
+        CONSTANT 1
+        LE
+        JUMP_IF_FALSE recurse   ; n > 1
+        CONSTANT 1
+        RETURN
+recurse:
+        GET_LOCAL 0
+        GET_LOCAL 0
+        CONSTANT 1
+        SUB
+        CALL fact               ; fact(n - 1)
+        MUL
+        RETURN
+function main 0 0
+        CONSTANT 5
+        CALL fact
+        RETURN

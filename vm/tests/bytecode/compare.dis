@@ -1,0 +1,35 @@
+main: parameters 0, slots 0, bytes 51, constants 17
+   0  line 7    CONSTANT        0  ; 1
+   2            CONSTANT        1  ; 2
+   4            LT
+   5  line 8    CONSTANT        2  ; 2
+   7            CONSTANT        3  ; 2
+   9            LE
+  10            CONSTANT        4  ; 2
+  12            MUL
+  13  line 9    ADD
+  14  line 10   CONSTANT        5  ; 1
+  16            CONSTANT        6  ; 2
+  18            GT
+  19            CONSTANT        7  ; 4
+  21            MUL
+  22  line 11   ADD
+  23  line 12   CONSTANT        8  ; 3
+  25            CONSTANT        9  ; 2
+  27            GE
+  28            CONSTANT       10  ; 8
+  30            MUL
+  31  line 13   ADD
+  32  line 14   CONSTANT       11  ; 2
+  34            CONSTANT       12  ; 3
+  36            EQ
+  37            CONSTANT       13  ; 16
+  39            MUL
+  40  line 15   ADD
+  41  line 16   CONSTANT       14  ; 2
+  43            CONSTANT       15  ; 3
+  45            NE
+  46            CONSTANT       16  ; 32
+  48            MUL
+  49  line 17   ADD
+  50  line 18   RETURN

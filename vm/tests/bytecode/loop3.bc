@@ -1,0 +1,23 @@
+; loop3.bc: sum = 3 + 2 + 1 with a loop: LOOP jumps back to top.
+; status: 6
+function main 0 2       ; slot 0 is n, slot 1 is sum
+        CONSTANT 3
+        SET_LOCAL 0     ; n = 3
+        POP
+top:
+        GET_LOCAL 0
+        JUMP_IF_FALSE done
+        GET_LOCAL 1
+        GET_LOCAL 0
+        ADD
+        SET_LOCAL 1     ; sum = sum + n
+        POP
+        GET_LOCAL 0
+        CONSTANT 1
+        SUB
+        SET_LOCAL 0     ; n = n - 1
+        POP
+        LOOP top
+done:
+        GET_LOCAL 1
+        RETURN

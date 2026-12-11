@@ -1,0 +1,30 @@
+; while_sum.bc: the loop of Part 37's tests/loops/valid/while_sum.c by
+; hand: the same instructions as s2vm -d shows for it, without the
+; implicit return at the end.
+; status: 55
+function main 0 2       ; slot 0 is i, slot 1 is sum
+        CONSTANT 1
+        SET_LOCAL 0     ; i = 1
+        POP
+        CONSTANT 0
+        SET_LOCAL 1     ; sum = 0
+        POP
+top:
+        GET_LOCAL 0
+        CONSTANT 10
+        LE
+        JUMP_IF_FALSE done
+        GET_LOCAL 1
+        GET_LOCAL 0
+        ADD
+        SET_LOCAL 1     ; sum = sum + i
+        POP
+        GET_LOCAL 0
+        CONSTANT 1
+        ADD
+        SET_LOCAL 0     ; i = i + 1
+        POP
+        LOOP top
+done:
+        GET_LOCAL 1
+        RETURN

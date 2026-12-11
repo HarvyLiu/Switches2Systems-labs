@@ -1,0 +1,18 @@
+; compare.bc: the six comparisons, each worth one bit:
+; (1 < 2) + 2 * (2 <= 2) + 4 * (1 > 2) + 8 * (3 >= 2) + 16 * (2 == 3) + 32 * (2 != 3)
+; Several instructions on one line share that line: -d shows "line N"
+; only at the first of them.
+; status: 43
+function main 0 0
+        CONSTANT 1  CONSTANT 2  LT                      ; 1
+        CONSTANT 2  CONSTANT 2  LE  CONSTANT 2  MUL     ; 2
+        ADD
+        CONSTANT 1  CONSTANT 2  GT  CONSTANT 4  MUL     ; 0
+        ADD
+        CONSTANT 3  CONSTANT 2  GE  CONSTANT 8  MUL     ; 8
+        ADD
+        CONSTANT 2  CONSTANT 3  EQ  CONSTANT 16  MUL    ; 0
+        ADD
+        CONSTANT 2  CONSTANT 3  NE  CONSTANT 32  MUL    ; 32
+        ADD                                             ; 43
+        RETURN

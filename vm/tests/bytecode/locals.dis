@@ -1,0 +1,11 @@
+main: parameters 0, slots 2, bytes 16, constants 3
+   0  line 5    CONSTANT        0  ; 3
+   2  line 6    SET_LOCAL       1
+   4  line 7    POP
+   5  line 8    CONSTANT        1  ; 10
+   7  line 9    CONSTANT        2  ; 5
+   9  line 10   SET_LOCAL       0
+  11  line 11   ADD
+  12  line 12   GET_LOCAL       1
+  14  line 13   MUL
+  15  line 14   RETURN

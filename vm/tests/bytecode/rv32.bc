@@ -1,0 +1,23 @@
+; rv32.bc: the VM uses rv32.h's rules too.
+; status: 8
+function main 0 0
+        CONSTANT 7
+        CONSTANT 0
+        DIV             ; 7 / 0 = -1
+        CONSTANT 7
+        CONSTANT 0
+        REM             ; 7 % 0 = 7
+        ADD             ; 6
+        CONSTANT -2147483648
+        CONSTANT -1
+        DIV             ; INT_MIN / -1 = INT_MIN
+        CONSTANT -2147483648
+        EQ              ; 1
+        ADD             ; 7
+        CONSTANT 2147483647
+        CONSTANT 1
+        ADD             ; INT_MAX + 1 = INT_MIN
+        CONSTANT -2147483648
+        EQ              ; 1
+        ADD             ; 8
+        RETURN

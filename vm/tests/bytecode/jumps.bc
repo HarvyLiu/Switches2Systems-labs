@@ -1,0 +1,22 @@
+; jumps.bc: JUMP_IF_FALSE pops its value whether it jumps or not; a
+; JUMP of 0 bytes goes to the next instruction.
+; status: 17
+function main 0 0
+        CONSTANT 1
+        JUMP_IF_FALSE skip1     ; 1: no jump, and the 1 is gone
+        CONSTANT 10
+skip1:
+        CONSTANT 0
+        JUMP_IF_FALSE skip2     ; 0: jump, and the 0 is gone
+        CONSTANT 1000
+        ADD
+skip2:
+        JUMP next               ; a distance of 0
+next:
+        JUMP over
+        CONSTANT 5000
+        ADD
+over:
+        CONSTANT 7
+        ADD                     ; 10 + 7
+        RETURN

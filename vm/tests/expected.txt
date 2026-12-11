@@ -1,0 +1,41 @@
+# The expected results of labs/vm's own tests, made by scripts/vm-tests.mjs: do not edit.
+# rv32/ and extra/: the exit status of the course's s2cc's code for the same program on the
+# Part 17 reference emulator (its console output, if any, is in NAME.out next to it). Not
+# gcc's: C leaves these results undefined or unspecified (gcc -O0 gives 0 for rv32/neg_min).
+# bytecode/: the exit status (the "; status:" line of NAME.bc) and the dispatches (s2vm -c).
+# visits/: what s2walk -s counts for Part 37's program (README, "Counting").
+rv32/and_value                    1
+rv32/assign_order                 22
+rv32/call_args_order              255
+rv32/call_order                   255
+rv32/div_trunc                    69
+rv32/div_zero                     255
+rv32/exit_263                     7
+rv32/exit_neg                     255
+rv32/min_div                      3
+rv32/neg_min                      1
+rv32/or_value                     1
+rv32/rem_zero                     7
+rv32/wrap_add                     128
+rv32/wrap_mul                     1
+rv32/wrap_sub                     127
+extra/fall_off                    10
+extra/no_init                     15
+bytecode/arith                    41 13
+bytecode/callslots                123 18
+bytecode/compare                  43 34
+bytecode/factorial                120 53
+bytecode/hello                    5 11
+bytecode/jumps                    17 10
+bytecode/locals                   45 10
+bytecode/loop3                    6 46
+bytecode/precedence               14 6
+bytecode/rv32                     8 20
+bytecode/while_sum                55 162
+visits/return/valid/return_2      3
+visits/binary/valid/precedence    7
+visits/if/valid/short_div         4
+visits/loops/valid/while_sum      151
+visits/loops/valid/continue_for   161
+visits/loops/valid/collatz        2313
+visits/functions/valid/factorial  59

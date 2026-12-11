@@ -1,0 +1,17 @@
+; arith.bc: the operands of SUB, DIV and REM in the right order (a is
+; pushed first, b second: a - b), then NEG, BITNOT and NOT.
+; status: 41
+function main 0 0
+        CONSTANT 100
+        CONSTANT 7
+        SUB             ; 100 - 7 = 93
+        CONSTANT 10
+        DIV             ; 93 / 10 = 9
+        CONSTANT 4
+        REM             ; 9 % 4 = 1
+        NEG             ; -1
+        BITNOT          ; ~-1 = 0
+        NOT             ; !0 = 1
+        CONSTANT 40
+        ADD             ; 41
+        RETURN
